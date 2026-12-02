@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INT182 อ่านก่อนสอบ · AI &amp; Data Science</title>
+<meta name="description" content="สรุป อ่านเต็ม ไฮไลต์ และข้อสอบจำลอง INT182 Lecture 7–12 พร้อมชีท A4 2 หน้า">
+<link rel="preload" href="fonts/ibm-plex-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // set theme before paint to avoid a flash
+  (function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#summary"><span class="brand-mark" aria-hidden="true"></span>INT182 <span class="brand-sub">อ่านก่อนสอบ</span></a>
+    <nav class="tabs" aria-label="ส่วนของเว็บ">
+      <a href="#summary" data-tab="summary">สรุป</a>
+      <a href="#full" data-tab="full">อ่านเต็ม</a>
+      <a href="#highlights" data-tab="highlights">ไฮไลต์</a>
+      <a href="#quiz" data-tab="quiz">Mock test</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-primary" href="cheatsheet.pdf" download="INT182-cheatsheet.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4.5 19.5h15"/></svg>
+        <span>ดาวน์โหลดชีท</span></a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="สลับโหมดมืด/สว่าง">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="view" id="view-summary" data-view="summary">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">INT182 · Lecture 7–12 · Data Visualization</p>
+      <h1>เนื้อหาทั้ง 13 ไฟล์<br>ย่อให้อ่าน<mark>จบก่อนสอบ</mark></h1>
+      <p class="lead">เริ่มจากสรุปหน้านี้ อยากรู้ลึกเข้า "อ่านเต็ม" ก่อนเข้าห้องสอบดู "ไฮไลต์" แล้วลองทำ mock test 96 ข้อ</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#quiz">เริ่มทำ mock test</a>
+        <a class="btn btn-secondary btn-lg" href="#full">อ่านแบบเต็ม</a>
+      </div>
+    </div>
+    <a class="sheet-preview" href="cheatsheet.pdf" download="INT182-cheatsheet.pdf" aria-label="ดาวน์โหลดชีท A4 2 หน้า">
+      <img src="sheet-p1.png" width="420" height="594" alt="ตัวอย่างหน้าแรกของชีท A4 แบ่ง 3 คอลัมน์" loading="eager">
+      <img src="sheet-p2.png" width="420" height="594" alt="" aria-hidden="true">
+      <span class="sheet-tag">ชีท A4 · 2 หน้า · PDF</span>
+    </a>
+  </div>
+  <div class="sum-grid">
+<article class="sum"><h3><span class="num">1</span> Classification &amp; Evaluation</h3>
+<ul>
+<li>Classification ทายหมวดหมู่, regression ทายตัวเลข แบ่งข้อมูลเป็น train / validation / test</li>
+<li>5 อัลกอริทึม: KNN (โหวตเพื่อนบ้าน, lazy), Decision Tree (Gini ต่ำสุด), Naive Bayes (feature อิสระ), Logistic (sigmoid, threshold 0.5), SVM (max margin + kernel)</li>
+<li>Confusion matrix: FP = Type I, FN = Type II จำสูตร accuracy, precision, recall, specificity, F1</li>
+<li>Accuracy หลอกได้เมื่อข้อมูลไม่สมดุล ใช้ cost matrix หรือ ROC/AUC ช่วย</li>
+<li>Overfit = train ดี test แย่ (high variance), underfit = แย่ทั้งคู่ (high bias), Occam's Razor เลือกโมเดลง่ายกว่า</li>
+</ul></article>
+<article class="sum"><h3><span class="num">2</span> Data Visualization</h3>
+<ul>
+<li>4 องค์ประกอบ: visual cues, coordinate system, scale, context</li>
+<li>ความแม่นของ visual cue: position &gt; length &gt; angle &gt; direction &gt; area &gt; volume &gt; saturation &gt; hue</li>
+<li>bar ต้องเริ่มที่ 0, donut อ่านจาก arc length, log scale ใช้ดู % การเปลี่ยนแปลง</li>
+<li>ตรวจบริบท Who, How, What, When, Where, Why ก่อนตีความข้อมูล</li>
+<li>เลือกกราฟให้ตรงงาน: violin (หลายยอด), Sankey (การไหล), treemap (ลำดับชั้น), choropleth (ค่าตามพื้นที่)</li>
+</ul></article>
+<article class="sum"><h3><span class="num">3</span> Intro to AI &amp; Agents</h3>
+<ul>
+<li>AI เกิดที่ Dartmouth 1956, AI Winter ปี 1988–93, deep learning บูมหลัง 2012</li>
+<li>วิชานี้ใช้นิยาม act rationally: rational agent เลือก action ที่ expected utility สูงสุด</li>
+<li>PEAS = Performance, Environment, Actuators, Sensors</li>
+<li>ชนิด environment กำหนดการออกแบบ agent เช่น partially observable ต้องมี memory</li>
+<li>Chinese Room (Searle) แย้งว่าตอบถูกไม่ได้แปลว่าเข้าใจ</li>
+</ul></article>
+<article class="sum"><h3><span class="num">4</span> AI Search</h3>
+<ul>
+<li>DFS ใช้ stack (LIFO) ไม่รับประกัน optimal, BFS ใช้ queue (FIFO) รับประกัน optimal</li>
+<li>Greedy best-first ใช้ h(n), A* ใช้ g(n) + h(n) และ optimal เมื่อ h admissible + consistent</li>
+<li>Minimax: MAX หาค่าสูงสุด MIN หาค่าต่ำสุด, alpha-beta ตัดกิ่งที่ไม่มีผล</li>
+<li>เกมใหญ่ใช้ depth-limited minimax กับ evaluation function</li>
+</ul></article>
+<article class="sum"><h3><span class="num">5</span> Intro to AI (WTTC)</h3>
+<ul>
+<li>AI = Algorithms + Data + Compute</li>
+<li>Traditional programming เขียน IF-THEN เอง, AI เรียนจากข้อมูล แต่เป็น black box จึงมี Explainable AI</li>
+<li>ANI (ทุกวันนี้), AGI (ยังไม่มี), ASI / Expert system = knowledge base + inference engine</li>
+<li>Analytics: descriptive (what), diagnostic (why), predictive, prescriptive (how)</li>
+<li>Big data 4V, warehouse vs lake, GPU ขนาน, TPU matrix, hallucination, 1 token ≈ 0.75 คำ</li>
+</ul></article>
+<article class="sum"><h3><span class="num">6</span> Intro to ML</h3>
+<ul>
+<li>Mitchell: ดีขึ้นใน task T วัดด้วย P เมื่อมีประสบการณ์ E / Samuel: เรียนโดยไม่ต้องเขียนโปรแกรมสั่ง</li>
+<li>Supervised (A → B), unsupervised, reinforcement</li>
+<li>k-NN: k เล็ก overfit, k ใหญ่ underfit, ต้อง normalize, เจอ curse of dimensionality</li>
+<li>ML project: collect, train, deploy / DS project: collect, analyze, suggest actions</li>
+<li>ML ดีเมื่อ concept ง่ายและข้อมูลเยอะ, automate งานย่อย ไม่ใช่ทั้งอาชีพ</li>
+</ul></article>
+<article class="sum"><h3><span class="num">7</span> Neural Networks</h3>
+<ul>
+<li>Perceptron แก้ได้แค่ linearly separable, MLP + non-linear activation แก้ได้</li>
+<li>Loss: MSE สำหรับ regression, cross entropy สำหรับ classification, ปรับ weight ด้วย gradient descent + backprop</li>
+<li>Epoch = ผ่านข้อมูลครบรอบ, batch = ตัวอย่างต่อ pass, iteration = จำนวน pass</li>
+<li>CNN (รูป), RNN/LSTM (ลำดับ), Transformer (attention), GAN (generator vs discriminator), Diffusion (denoise)</li>
+<li>val loss ≫ train loss = overfit / NN ยังหาความสัมพันธ์เชิงเหตุผลไม่ได้</li>
+</ul></article>
+<article class="sum"><h3><span class="num">8</span> AI Trends &amp; Ethics</h3>
+<ul>
+<li>ประสิทธิภาพ AI เพิ่ม ต้นทุนลด เทรนด์ไปทาง Agentic AI</li>
+<li>หลักหลัก: fairness, transparency, accountability, privacy, safety</li>
+<li>Ethics กำหนดหลักการ, Governance นำไปปฏิบัติ</li>
+<li>หลัก AI ไทย 6 ข้อ, EU HLEG 7 ข้อ, ประเภท bias 8 แบบ และ 7 ขั้นลด bias</li>
+<li>Responsible AI ต้องมี ART: Accountability, Responsibility, Transparency</li>
+</ul></article>
+</div>
+
+</section>
+
+<section class="view" id="view-full" data-view="full" hidden>
+  <div class="full-layout">
+    <aside class="toc" aria-label="สารบัญ">
+      <p class="toc-title">สารบัญ</p>
+      <ol>
+        <li><a href="#t1">Classification &amp; Evaluation</a></li>
+        <li><a href="#t2">Data Visualization</a></li>
+        <li><a href="#t3">Intro to AI &amp; Agents</a></li>
+        <li><a href="#t4">AI Search</a></li>
+        <li><a href="#t5">Intro to AI (WTTC)</a></li>
+        <li><a href="#t6">Intro to ML</a></li>
+        <li><a href="#t7">Neural Networks</a></li>
+        <li><a href="#t8">AI Trends &amp; Ethics</a></li>
+      </ol>
+      <p class="toc-note"><span class="hl-sample">ข้อความแบบนี้</span> คือจุดที่ควรจำ</p>
+    </aside>
+    <article class="notes"><section class="topic" id="t1">
+<h2><span class="num">1</span> Classification &amp; Model Evaluation <small>Lecture 7 + Classification and Metrics</small></h2>
+
+<h3>1.1 Classification คืออะไร</h3>
+<p>Classification คือการสอนโมเดลให้ <b>ทายว่าข้อมูลแต่ละแถวอยู่ "กลุ่ม" ไหน</b> เช่น อีเมลนี้เป็น spam ไหม ลูกค้าคนนี้จะโกงภาษีไหม</p>
+<ul>
+<li>ข้อมูลแต่ละแถว (record) มีหลาย attribute และมี 1 attribute เป็น <b>class</b> (คำตอบ)</li>
+<li>เป้าหมาย: ข้อมูลใหม่ที่โมเดล <mark>ไม่เคยเห็น</mark> ต้องถูกจัด class ให้แม่นที่สุด</li>
+<li>แบ่งข้อมูลเป็น <b>Training set</b> (ใช้สร้างโมเดล = <i>Induction</i>) และ <b>Test set</b> (ใช้วัดผล = <i>Deduction</i> คือเอาโมเดลไปใช้)</li>
+<li><mark>Classification: target เป็น <b>หมวดหมู่ (categorical)</b> / Regression: target เป็น <b>ตัวเลข (numeric)</b></mark></li>
+</ul>
+
+<h3>1.2 ประเภทของ Classification</h3>
+<table>
+<tr><th>ประเภท</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr>
+<tr><td><b>Binary</b></td><td>มี 2 class ให้เลือก 1 อย่าง</td><td>spam / ไม่ spam</td></tr>
+<tr><td><b>Multi-class</b></td><td>มีมากกว่า 2 class แต่ตอบได้ <mark>แค่ 1</mark></td><td>ดอก Iris 3 สายพันธุ์</td></tr>
+<tr><td><b>Multi-label</b></td><td>ตอบได้ <mark>0 หรือหลาย label</mark> พร้อมกัน</td><td>รูปเดียวมีทั้งหมา แมว ไก่</td></tr>
+</table>
+<p>เอา binary classifier มาทำ multi-class ได้ 2 วิธี:</p>
+<ul>
+<li><b>One-vs-Rest (OvR)</b> : 1 class เทียบกับที่เหลือทั้งหมด → <mark>N class ได้ N โมเดล</mark> เลือกโมเดลที่มั่นใจที่สุด (ใช้กับ logistic regression)</li>
+<li><b>One-vs-One (OvO)</b> : จับคู่ทีละ 2 class → <mark>N(N−1)/2 โมเดล</mark> (4 class = 6 โมเดล) แล้วโหวต (ใช้กับ SVM)</li>
+</ul>
+
+<h3>1.3 Parametric vs Non-parametric</h3>
+<ul>
+<li><b>Parametric</b> = สมมติรูปแบบความสัมพันธ์ไว้ก่อน → <b>Naive Bayes, Logistic Regression, SVM</b></li>
+<li><b>Non-parametric</b> = ไม่สมมติรูปแบบ ให้ข้อมูลกำหนดเอง → <b>KNN, Decision Tree</b></li>
+</ul>
+
+<h3>1.4 อัลกอริทึม 5 ตัวหลัก</h3>
+
+<h4>K-Nearest Neighbors (KNN)</h4>
+<ul>
+<li>ดู <b>k จุดที่ใกล้ที่สุด</b> ใน training data → classification ใช้ <mark>โหวตเสียงข้างมาก</mark>, regression ใช้ <mark>ค่าเฉลี่ย</mark></li>
+<li><b>k เป็น hyperparameter</b>: k น้อย → ไวต่อ noise (overfit) / k มาก → เรียบเกิน (underfit) / กฎง่าย ๆ เลือก k &lt; √n</li>
+<li>เป็น <mark>Lazy learning</mark>: ไม่ train อะไรเลย แค่จำข้อมูลไว้ → train เร็ว แต่ <b>ตอนทำนายช้า</b> และต้องเก็บข้อมูลทั้งหมดไว้ในหน่วยความจำ (ตรงข้ามกับ eager learning)</li>
+<li>ต้อง <b>normalize</b> ข้อมูลก่อน ไม่งั้น feature ที่ค่าใหญ่จะครอบงำระยะทาง และต้องแปลงข้อมูลหมวดหมู่เป็น dummy variable</li>
+<li>ไม่เหมาะกับข้อมูลหลายมิติ (<b>Curse of Dimensionality</b>)</li>
+<li>ขั้นตอน: กำหนด k → วัดระยะกับทุกจุด → เรียงระยะ → เอา k จุดแรก → โหวต</li>
+<li>ตัวอย่างในสไลด์: k=3 ได้สามเหลี่ยมแดง แต่ k=5 ได้สี่เหลี่ยมน้ำเงิน → <mark>เปลี่ยน k คำตอบเปลี่ยนได้</mark></li>
+</ul>
+<div class="formula">
+<b>ระยะทาง (Distance)</b><br>
+Euclidean (L2) = √Σ(xᵢ−yᵢ)² → ใช้เมื่อ feature หน่วยเดียวกัน<br>
+Manhattan (L1, city block) = Σ|xᵢ−yᵢ| → ใช้เมื่อ feature คนละหน่วย (อายุ, ส่วนสูง)<br>
+Minkowski = (Σ|xᵢ−yᵢ|ᵖ)^(1/p) → p=1 คือ Manhattan, p=2 คือ Euclidean<br>
+Hamming = นับจำนวน attribute ที่ <b>ค่าไม่ตรงกัน</b> → ใช้กับข้อมูลหมวดหมู่
+</div>
+
+<h4>Decision Tree (DT)</h4>
+<ul>
+<li>เป็นแผนผังคำถาม yes/no แบ่งข้อมูลไปเรื่อย ๆ จนถึง <b>leaf</b> (คำตอบ) ใช้ได้ทั้ง classification และ regression</li>
+<li>ข้อมูลชุดเดียวกัน <mark>สร้างได้หลายต้น</mark></li>
+<li>เลือก root/การแบ่ง ด้วย <b>Gini Impurity</b> (วัดว่ากลุ่ม "ปนกัน" แค่ไหน) → เลือกการแบ่งที่ได้ <mark>weighted Gini ต่ำที่สุด</mark></li>
+<li>ข้อดี: เข้าใจง่าย ใช้ได้ทั้งข้อมูลตัวเลขและหมวดหมู่ / ข้อเสีย: overfit ง่าย, เปลี่ยนข้อมูลนิดเดียวต้นเปลี่ยน (brittle), scale กับข้อมูลใหญ่ยาก</li>
+</ul>
+<div class="formula">
+<b>Gini = 1 − Σ pᵢ²</b> &nbsp;(2 class: ค่าอยู่ระหว่าง 0 ถึง 0.5, 0 = บริสุทธิ์สุด)<br>
+ตัวอย่างสไลด์: บ้าน 10 หลัง (High 5, Low 5) → Gini เริ่มต้น = 1−(0.5²+0.5²) = 0.5<br>
+แบ่งด้วย Neighborhood: Good = 4H/1L → 1−(0.8²+0.2²) = 0.32 ; Not Good = 1H/4L → 0.32<br>
+Weighted Gini = 0.5×0.32 + 0.5×0.32 = <b>0.32</b> (ลดลงจาก 0.5)
+</div>
+
+<h4>Naive Bayes (NB)</h4>
+<ul>
+<li>ใช้ <b>ความน่าจะเป็น (Bayes' theorem)</b> และ <mark>สมมติว่าทุก feature เป็นอิสระต่อกัน</mark> (นี่คือที่มาของคำว่า naive)</li>
+<li>เทียบ P(Spam|คำ) กับ P(Ham|คำ) <b>ไม่ต้องคำนวณตัวหาร P(x)</b> เพราะเหมือนกันทั้งสองฝั่ง</li>
+<li>ข้อดี: ง่าย เร็ว train ไว เหมาะกับข้อมูลใหญ่ / ข้อเสีย: สมมติฐานอิสระอาจไม่จริง, ไวต่อ outlier</li>
+</ul>
+<div class="formula">
+P(c|x) = P(x|c) · P(c) / P(x)<br>
+P(c|X) ∝ P(x₁|c) × P(x₂|c) × … × P(xₙ|c) × P(c)<br>
+posterior = likelihood × class prior ÷ predictor prior<br>
+ตัวอย่างสไลด์ "Dear friend, free money": Spam = 0.1×0.2×0.2×0.3×0.4 = 0.00048 ; Ham = 0.143×0.143×0×0×0.6 = 0 → <b>Spam</b>
+</div>
+
+<h4>Logistic Regression (LR)</h4>
+<ul>
+<li>ทำนาย <b>ความน่าจะเป็น</b> ของผลแบบ 2 ทาง (ชื่อมี regression แต่ใช้ทำ classification)</li>
+<li>ใช้ <mark>sigmoid function (เส้นโค้งรูปตัว S)</mark> แปลงค่าใด ๆ ให้อยู่ใน <b>[0, 1]</b></li>
+<li>threshold มาตรฐาน = <b>0.5</b>: มากกว่า 0.5 → class 1 / น้อยกว่า → class 0</li>
+<li>หาค่า β ด้วย <b>gradient descent</b> / ข้อมูลหมวดหมู่ต้องแปลงด้วย <b>one-hot encoding</b> ก่อน</li>
+</ul>
+<div class="formula">σ(z) = 1 / (1 + e<sup>−z</sup>) &nbsp;&nbsp; P(Click=1) = 1 / (1 + e<sup>−(β₀+β₁·Time)</sup>)</div>
+
+<h4>Support Vector Machine (SVM)</h4>
+<ul>
+<li>หา <b>hyperplane</b> ที่แบ่ง 2 class โดยให้ <mark>margin กว้างที่สุด</mark> (margin = ระยะจากเส้นถึงจุดที่ใกล้ที่สุดของแต่ละฝั่ง)</li>
+<li><b>Support vectors</b> = จุดข้อมูลที่ใกล้ hyperplane ที่สุด เป็นตัวกำหนดตำแหน่งเส้น</li>
+<li>ข้อมูลแบ่งด้วยเส้นตรงไม่ได้ → ใช้ <mark>kernel trick</mark> ยกข้อมูลไปมิติที่สูงขึ้นให้แบ่งได้ (เช่น Gaussian kernel)</li>
+<li>ข้อดี: ทนต่อ noise/outlier / ข้อเสีย: ช้ากับข้อมูลใหญ่, ไวต่อการเลือก kernel</li>
+</ul>
+
+<h3>1.5 การแบ่งข้อมูล Train / Validation / Test</h3>
+<ul>
+<li><b>Training set</b> (เช่น 70%) : โมเดลเรียนจากชุดนี้</li>
+<li><b>Validation set / Dev set</b> (เช่น 10%) : ใช้ <mark>ปรับ hyperparameter</mark> โมเดลเห็นแต่ไม่ได้เรียนจากมัน หยุด train ตอน validation loss ต่ำสุด</li>
+<li><b>Test set</b> (เช่น 20%) : ใช้ <mark>ครั้งเดียวตอนท้าย</mark> หลังโมเดลเสร็จแล้ว ถ้าไม่เคยใช้ใน training เรียกว่า <b>holdout</b></li>
+<li><mark>ห้ามวัดผลโมเดลด้วยข้อมูลเดียวกับที่ใช้ train</mark> เพราะจะดูดีเกินจริง</li>
+</ul>
+<h4>วิธีประเมิน (Methods of Estimation)</h4>
+<ul>
+<li><b>Holdout</b> : 2/3 train, 1/3 test</li>
+<li><b>Random subsampling</b> : ทำ holdout ซ้ำหลายรอบ</li>
+<li><b>K-fold Cross validation</b> : แบ่งเป็น k ส่ง train k−1 ส่ง test 1 ส่ง วนจนครบ แล้วเฉลี่ย / k ที่นิยม 5–10 / <b>Leave-one-out</b>: k = n</li>
+<li><b>Stratified sampling</b> : oversampling / undersampling</li>
+<li><b>Bootstrap</b> : สุ่มแบบ <mark>ใส่คืน (with replacement)</mark></li>
+</ul>
+<p><b>ขั้นตอน 5-fold CV ในสไลด์:</b> แบ่ง Train 80% / Test 20% → เก็บ Test ไว้ → แบ่ง 80% เป็น 5 fold → ลอง hyperparameter หลายชุด จดค่าเฉลี่ย accuracy → เลือกชุดดีสุด → train ใหม่บน 80% ทั้งหมด → ทดสอบกับ Test 20% ครั้งเดียว</p>
+<p><b>Learning curve</b> = กราฟ accuracy เมื่อขนาดข้อมูลเปลี่ยน (sampling แบบ arithmetic / geometric) ข้อมูลน้อยทำให้เกิด bias และ variance ในการประมาณ</p>
+
+<h3>1.6 Overfitting vs Underfitting</h3>
+<table>
+<tr><th></th><th>Underfitting</th><th>Overfitting</th></tr>
+<tr><td>สาเหตุ</td><td>โมเดล <b>ง่ายเกินไป</b></td><td>โมเดล <b>ซับซ้อนเกินไป</b> จำ noise ไปด้วย</td></tr>
+<tr><td>Error</td><td>train error สูง <b>และ</b> test error สูง</td><td>train error ต่ำ แต่ test error สูง (gap กว้าง)</td></tr>
+<tr><td>Bias/Variance</td><td><mark>High bias</mark></td><td><mark>High variance</mark></td></tr>
+</table>
+<ul>
+<li>สาเหตุ overfit: <b>noise</b> (ขอบเขตบิดเพราะจุด noise), <b>ข้อมูลไม่พอ</b> ในบางบริเวณ</li>
+<li><b>Occam's Razor</b>: ถ้า 2 โมเดล error ใกล้กัน <mark>เลือกโมเดลที่ง่ายกว่า</mark> เพราะโมเดลซับซ้อนมีโอกาส fit ความผิดพลาดในข้อมูลโดยบังเอิญ</li>
+</ul>
+
+<h3>1.7 Confusion Matrix</h3>
+<table class="cm">
+<tr><th></th><th>ทาย Positive</th><th>ทาย Negative</th></tr>
+<tr><th>จริง Positive</th><td><b>TP</b> (a)</td><td><b>FN</b> (b) = <mark>Type II error</mark></td></tr>
+<tr><th>จริง Negative</th><td><b>FP</b> (c) = <mark>Type I error</mark></td><td><b>TN</b> (d)</td></tr>
+</table>
+<p class="tip">จำง่าย: คำหลัง (Positive/Negative) = <b>สิ่งที่โมเดลทาย</b> / คำหน้า (True/False) = <b>ทายถูกไหม</b> เช่น FN = ทายว่า Negative แต่ผิด (จริง ๆ เป็น Positive)</p>
+
+<div class="formula">
+<b>Accuracy</b> = (TP+TN) / (TP+TN+FP+FN)<br>
+<b>Precision</b> = TP / (TP+FP) → ที่ทายว่า positive ถูกจริงกี่ % (สูง = FP น้อย)<br>
+<b>Recall = Sensitivity = TPR = Hit rate</b> = TP / (TP+FN) → positive จริง จับได้กี่ % (สูง = FN น้อย)<br>
+<b>Specificity = Selectivity = TNR</b> = TN / (TN+FP)<br>
+<b>FNR (Miss rate)</b> = 1 − TPR = FN/(FN+TP)<br>
+<b>FPR (Fall-out)</b> = 1 − TNR = FP/(FP+TN)<br>
+<b>NPV</b> = TN / (TN+FN)<br>
+<b>F1</b> = 2·P·R / (P+R) = 2TP / (2TP+FP+FN)<br>
+<b>F<sub>β</sub></b> = (1+β²)·P·R / (β²·P + R) → F2 เน้น recall, F0.5 เน้น precision<br>
+<b>Weighted Accuracy</b> = (w₁a + w₄d) / (w₁a + w₂b + w₃c + w₄d)
+</div>
+<ul>
+<li>F-measure ใช้ <b>harmonic mean</b> เพราะลงโทษค่าที่สุดโต่ง → ค่า F จะเข้าใกล้ค่าที่ <mark>น้อยกว่า</mark> ระหว่าง P กับ R ค่าสูงสุด = 1</li>
+<li>Precision เอนเอียงไปทาง C(Yes|Yes) &amp; C(Yes|No) / Recall เอนไปทาง C(Yes|Yes) &amp; C(No|Yes) / F-measure เอนไปทุกตัว <b>ยกเว้น C(No|No)</b></li>
+</ul>
+
+<h4>ข้อจำกัดของ Accuracy</h4>
+<p>Class 0 มี 9,990 ตัว, Class 1 มี 10 ตัว ถ้าโมเดลทายทุกอย่างเป็น 0 → accuracy = 99.9% แต่ <mark>จับ class 1 ไม่ได้เลยสักตัว</mark> → accuracy หลอกเราเมื่อข้อมูล <b>ไม่สมดุล (imbalanced)</b> และมันถือว่าความผิดพลาดทั้งสองแบบ <b>มีต้นทุนเท่ากัน</b></p>
+
+<h4>Cost Matrix</h4>
+<p><b>C(i|j)</b> = ต้นทุนของการทาย class j ผิดเป็น class i (เลขหน้า = ที่ทาย, เลขหลัง = ของจริง)</p>
+<div class="formula">
+ตัวอย่างสไลด์: C(+|+) = −1, C(−|+) = 100, C(+|−) = 1, C(−|−) = 0<br>
+M1: TP150 FN40 FP60 TN250 → Accuracy 80%, Cost = 150(−1)+40(100)+60(1)+250(0) = <b>3910</b><br>
+M2: TP250 FN45 FP5 TN200 → Accuracy 90%, Cost = <b>4255</b><br>
+→ <mark>M2 accuracy สูงกว่า แต่ต้นทุนสูงกว่า</mark> = accuracy ไม่ใช่ทุกอย่าง
+</div>
+
+<h4>Multi-class: Micro vs Macro (ตัวอย่าง Iris)</h4>
+<div class="formula">
+Setosa 16/16, Versicolor 17/18 (ผิดเป็น Virginica 1), Virginica 11/11<br>
+<b>Micro</b> (รวมทุก class ก่อน) = (16+17+11)/45 = 44/45 = <b>0.9778</b><br>
+<b>Macro</b> (เฉลี่ยแต่ละ class เท่า ๆ กัน) = (1 + 0.94 + 1)/3 = <b>0.9815</b>
+</div>
+
+<h3>1.8 ROC Curve &amp; AUC</h3>
+<ul>
+<li><b>ROC</b> (Receiver Operating Characteristic) คิดขึ้นช่วง 1950s สำหรับ signal detection</li>
+<li>แกน <b>Y = TPR</b> (ได้ประโยชน์), แกน <b>X = FPR</b> (ต้นทุน) วาดโดย <mark>เปลี่ยน threshold</mark> ไปเรื่อย ๆ</li>
+<li>จุด (0,0) = ทายทุกอย่างเป็น negative / (1,1) = ทายทุกอย่างเป็น positive / <mark>(0,1) มุมบนซ้าย = สมบูรณ์แบบ</mark></li>
+<li>เส้นทแยงมุม = <b>เดาสุ่ม</b> (โยนเหรียญ) / ต่ำกว่าเส้นทแยง = ทายกลับด้านกับความจริง</li>
+<li>ข้อดีเหนือ accuracy: ดูได้ <b>หลาย threshold</b> ไม่ใช่ค่าเดียว</li>
+<li>ROC 2 เส้นตัดกัน: M1 ดีกว่าที่ FPR ต่ำ, M2 ดีกว่าที่ FPR สูง → ใช้ <b>AUC</b> เทียบ</li>
+</ul>
+<div class="formula">
+<b>AUC</b>: 1 = สมบูรณ์แบบ, 0.5 = เดาสุ่ม<br>
+0.9–1.0 excellent · 0.8–0.9 good · 0.7–0.8 fair · 0.6–0.7 poor · 0.5–0.6 failed
+</div>
+<p><b>Precision–Recall graph</b>: มักเลือก parameter ที่ให้จุด (P, R) ใกล้ (1.0, 1.0) มากที่สุด (แต่ "ดีที่สุด" ขึ้นกับงาน)</p>
+
+<div class="exam"><b>ออกสอบบ่อย</b> คำนวณ Accuracy / Precision / Recall / F1 จาก confusion matrix · FP = Type I, FN = Type II · ทำไม accuracy หลอกเมื่อข้อมูลไม่สมดุล · คำนวณ cost จาก cost matrix · อ่านกราฟ ROC/AUC · Overfit = high variance, Underfit = high bias · KNN เป็น lazy learner · NB สมมติ feature อิสระ · SVM = max margin + kernel trick</div>
+</section>
+
+<section class="topic" id="t2">
+<h2><span class="num">2</span> Data Visualization <small>Data Viz Fundamentals + All about Visualizations</small></h2>
+
+<h3>2.1 แนวคิดพื้นฐาน</h3>
+<ul>
+<li>Visualization มีมานานหลายร้อยปี แต่เพิ่งกลายเป็นสาขาวิชาไม่นาน มองเป็น <b>สเปกตรัม</b> ตั้งแต่ statistical graphics ไปจนถึง data art</li>
+<li><mark>ไม่มีข้อมูล ก็ไม่มี visualization</mark></li>
+<li>Pie chart ยุคแรก ๆ วาดมือโดย <b>William Playfair ปี 1801</b> (สัดส่วนอาณาจักรตุรกีในเอเชีย ยุโรป แอฟริกา)</li>
+<li>ภาพเขียนถ้ำเก่าสุดในโลกอยู่ที่อินโดนีเซีย อายุอย่างน้อย 67,800 ปี / ภาพเขียนสีที่อุดรธานีอายุราว 2,000–4,000 ปี</li>
+<li><b>John Tukey</b> ทำให้ stem-and-leaf plot แพร่หลาย (หนังสือ Exploratory Data Analysis, 1977) / <b>Edward Tufte</b> ผู้บุกเบิกด้าน data visualization</li>
+</ul>
+
+<h3>2.2 Let the data speak</h3>
+<p>ตอนสำรวจข้อมูลเอง เราเข้าใจอยู่แล้ว แต่พอมีผู้อ่าน ต้องให้ <b>บริบทและคำแนะนำ</b> ด้วย label, title, ข้อความประกอบ รูปทรง สี ขนาด ใช้แทนข้อมูล ส่วนตัวอักษรช่วยให้อ่านง่ายขึ้น</p>
+<ul>
+<li>ดูข้อมูลให้ลึกกว่า mean / median / total เพราะค่ารวมบอกเรื่องได้นิดเดียว <mark>outlier กับการเปลี่ยนแปลงตามเวลามักเป็นเรื่องที่น่าสนใจจริง</mark></li>
+<li>ตัวอย่างอุบัติเหตุรถยนต์ในสหรัฐฯ 2001–2010 (363,839 ครั้ง): ดูบนแผนที่เห็นกระจุกในเมืองใหญ่ / ดูตามปีเห็นว่าลดลงช่วง 2006–2010 / ดูรายเดือนเห็นพีคช่วงหน้าร้อน / ดูรายชั่วโมง (<b>granularity</b> ละเอียดขึ้น) เห็นว่าเกิดมากช่วงเย็นหลังเลิกงาน</li>
+<li><b>Uncertainty</b>: ข้อมูลประมาณการมี margin of error เสมอ โดยเฉพาะการจัดอันดับ (เช่น ranking มหาวิทยาลัย)</li>
+</ul>
+
+<h4>บริบท (Context) 6 ข้อ: Who, How, What, When, Where, Why</h4>
+<table>
+<tr><td><b>Who</b></td><td>ใครเก็บ แหล่งน่าเชื่อถือไหม</td></tr>
+<tr><td><b>How</b></td><td>เก็บข้อมูลด้วยวิธีไหน (methodology)</td></tr>
+<tr><td><b>What</b></td><td>ข้อมูลเกี่ยวกับอะไร ถามผู้เชี่ยวชาญ อ่านเอกสารประกอบ</td></tr>
+<tr><td><b>When</b></td><td>เก็บเมื่อไหร่ ข้อมูลเก่าหลายสิบปีไม่เท่ากับปัจจุบัน</td></tr>
+<tr><td><b>Where</b></td><td>เก็บที่ไหน อย่าเหมารวมทั้งโลกจากไม่กี่ประเทศ</td></tr>
+<tr><td><b>Why</b></td><td>เก็บไปทำไม ใช้ตรวจ <b>bias</b> (บางทีเก็บหรือแต่งข้อมูลเพื่อวาระบางอย่าง)</td></tr>
+</table>
+<p><mark>ข้อมูลที่ไม่มีบริบท ใช้ไม่ได้ และกราฟที่สร้างจากมันก็ใช้ไม่ได้ด้วย</mark></p>
+
+<h3>2.3 องค์ประกอบ 4 อย่างของ Visualization</h3>
+<p>Visualization คือการ <b>map ข้อมูลไปเป็นสีและรูปทรง</b> โดยมีข้อมูลเป็นตัวขับ และมีองค์ประกอบ 4 อย่าง:</p>
+<ol>
+<li><b>Visual cues</b>: สิ่งที่ตาเห็น (ตำแหน่ง ความยาว มุม ฯลฯ)</li>
+<li><b>Coordinate system</b>: Cartesian (x-y), Polar (รัศมี + มุม เช่น pie chart), Geographic (lat/long + map projection)</li>
+<li><b>Scale</b>: linear, logarithmic, categorical, ordinal, percent, time</li>
+<li><b>Context</b>: ทำให้ข้อมูลเข้าใจได้ น่าดู</li>
+</ol>
+
+<h4>Visual cues และลำดับความแม่นยำ</h4>
+<p>Visual cues: position, length, angle, direction, shape, area, volume, color saturation, color hue</p>
+<div class="formula">
+<b>ลำดับการอ่านแม่นยำ (มาก → น้อย)</b><br>
+Position → Length → Angle → Direction → Area → Volume → Saturation → Hue
+</div>
+<ul>
+<li>เพราะเหตุนี้ <b>bar chart ถูกจัดไว้สูงกว่า pie chart</b> และ heat map อยู่ล่างสุด แต่ <mark>ไม่ได้แปลว่า pie chart แย่เสมอ</mark></li>
+<li><b>Length</b>: bar chart ต้อง <mark>เริ่มแกนที่ 0</mark> ถ้าเริ่มที่ 34% ความต่างจะดูเกินจริง (35.0% vs 39.6%)</li>
+<li><b>Angle vs Arc</b>: pie ใช้มุม แต่ <mark>donut ใช้ความยาวส่วนโค้ง (arc length)</mark> เพราะเจาะตรงกลางที่บอกมุมออกไป</li>
+<li>Pie chart ส่วนย่อยต้องรวมได้ <b>100%</b> พอดี</li>
+<li><b>Log scale</b>: ยิ่งค่ามากยิ่งถูกบีบ ใช้เมื่อสนใจ <b>% การเปลี่ยนแปลง</b> มากกว่าค่าดิบ หรือข้อมูลช่วงกว้างมาก ทำให้เห็นจุดค่าน้อยที่กองอยู่ข้างล่างชัดขึ้น</li>
+</ul>
+
+<h4>ใช้ context ให้เป็น</h4>
+<ul>
+<li>งานที่เสียไป ควรแสดงเป็น <b>ค่าลบ</b> (bar ชี้ลง) จะเข้าใจง่ายกว่า</li>
+<li><b>Highlight</b> แท่งที่สำคัญ (เช่น ปีที่ทำลายสถิติ) เพื่อพาสายตาผู้อ่าน</li>
+<li>ใช้ <b>annotation</b> เส้น ลูกศร คำอธิบาย บอกวิธีอ่านกราฟ (เช่น เส้นทแยงแทนค่าจ้างเท่ากันชาย-หญิง)</li>
+<li>แปลงข้อมูลเทียบ <b>จุดอ้างอิง</b> (reference point) เช่น เทียบค่าเฉลี่ยระดับประเทศ หรือดูการเปลี่ยนแปลงรายปีแทนค่ารายเดือน</li>
+</ul>
+
+<h3>2.4 Chart vs Graph vs Plot vs Map</h3>
+<table>
+<tr><td><b>Graph</b></td><td>วาด <b>เส้น</b> (ของฟังก์ชันหรือข้อมูลต่อเนื่อง) <i>ยกเว้น graph/tree ในวิทยาการคอมฯ ที่ถือเป็น chart</i></td></tr>
+<tr><td><b>Plot</b></td><td>มาร์ก <b>จุด</b> บนระบบพิกัด</td></tr>
+<tr><td><b>Chart</b></td><td>ใช้ <b>รูปทรงหรือสัญลักษณ์อื่น</b> เช่น แท่ง</td></tr>
+<tr><td><b>Map</b></td><td>ภาพแทนเชิงสัญลักษณ์ เช่น heatmap</td></tr>
+</table>
+
+<h3>2.5 ประเภทงาน Visualization</h3>
+<ul>
+<li><b>Infographic</b>: สำหรับคนที่ดูแวบเดียว (ผู้บริหาร ผู้จัดการ)</li>
+<li><b>Dashboard</b>: สำหรับคนที่ใช้เวลาวิเคราะห์มากขึ้น ทำ ranking, filter, ดูหลายมิติ มีการโต้ตอบ ผู้ใช้เชี่ยวชาญธุรกิจแต่อาจไม่ถนัดเทคโนโลยี</li>
+<li><b>Document visualization</b>: ข้อมูลข้อความ เช่น <b>word cloud / tag cloud</b> (ขนาดหรือสีตัวอักษร = ความสำคัญ), topic modeling, network diagram</li>
+<li><b>Scientific visualization</b>: ข้อมูลวิทยาศาสตร์ เช่น contour plot, vector field, volume rendering (ตัวอย่างแผ่นดินไหวตุรกี-ซีเรีย 2023, จำลองพายุเฮอริเคน)</li>
+</ul>
+
+<h3>2.6 ชนิดกราฟที่ต้องรู้จัก</h3>
+<table>
+<tr><th>กราฟ</th><th>ใช้ทำอะไร / จุดเด่น</th></tr>
+<tr><td>Dot plot</td><td>ข้อมูลตัวแปรเดียว จำนวนน้อย-กลาง <mark>ไม่เสียตัวตนของแต่ละค่า</mark> (ต่างจาก histogram) ถ้าเกิน ~20–30 จุดใช้ stemplot/boxplot/histogram ดีกว่า</td></tr>
+<tr><td>Stem-and-leaf</td><td>คล้าย histogram แต่ยังเห็นตัวเลขจริง</td></tr>
+<tr><td>Scatter plot</td><td>ความสัมพันธ์ 2 ตัวแปร ถ้าขนาดจุดแทนตัวแปรที่ 3 = <b>Bubble chart</b></td></tr>
+<tr><td>Line chart</td><td>ข้อมูลตามเวลา (time-series)</td></tr>
+<tr><td>Relplot</td><td>ความสัมพันธ์ 2 ตัวแปร พร้อมแยกกลุ่มด้วยสี/รูปทรง</td></tr>
+<tr><td>Bar / Stacked bar</td><td>เปรียบเทียบ / ส่วนประกอบ</td></tr>
+<tr><td>Mosaic plot</td><td>ตัวแปร <b>เชิงคุณภาพ 2 ตัวขึ้นไป</b> พื้นที่ช่อง ∝ จำนวน (percent stacked bar)</td></tr>
+<tr><td>Spine plot</td><td>mosaic สำหรับ <b>2 ตัวแปร</b> ความกว้างแท่ง ∝ ยอดรวมของหมวด ไม่มีช่องว่างระหว่างแท่ง</td></tr>
+<tr><td>Pie / Donut / Sunburst</td><td>สัดส่วน / sunburst = pie หลายชั้นสำหรับข้อมูลลำดับชั้น</td></tr>
+<tr><td>Histogram</td><td>การกระจายตัว โดยแบ่ง <b>bin</b> แล้วนับ</td></tr>
+<tr><td>2D Histogram / Density heatmap</td><td>แก้ปัญหา <b>overplotting</b> เมื่อจุดเยอะจนทับกัน</td></tr>
+<tr><td>Heatmap</td><td>ค่าแทนด้วยสี เช่น correlation matrix</td></tr>
+<tr><td>Rug plot</td><td>ขีดเล็ก ๆ ตามแกน เหมือน histogram ที่ bin กว้างเป็นศูนย์</td></tr>
+<tr><td>KDE</td><td>ประมาณ density โดยวางเส้นโค้งระฆังเล็ก ๆ บนทุกจุดแล้วรวมกัน</td></tr>
+<tr><td>Boxplot</td><td>แสดง quartile: ขอบกล่อง = Q1, Q3 / เส้นกลาง = median / มี fence และ outlier</td></tr>
+<tr><td>Notched boxplot</td><td>รอยบากรอบ median ช่วยดูว่า median ต่างกันอย่างมีนัยไหม</td></tr>
+<tr><td>Violin plot</td><td>boxplot + KDE หมุนข้าง เหมาะกับข้อมูล <b>multimodal</b> (หลายยอด)</td></tr>
+<tr><td>Boxenplot (letter-value)</td><td>แก้ปัญหา outlier เยอะเกินใน boxplot เมื่อข้อมูลใหญ่ (outlier ~0.7% เสมอ ข้อมูลแสนแถวจะมี ~700 จุด)</td></tr>
+<tr><td>Radar / Spider / Star</td><td>ตัวแปรเชิงปริมาณ 3 ตัวขึ้นไป บนแกนที่เริ่มจากจุดเดียวกัน อ่านตามเข็มนาฬิกาจากด้านบน</td></tr>
+<tr><td>Error bars</td><td>แสดงค่า ± error</td></tr>
+<tr><td>Sankey</td><td>การไหล <b>ความกว้างลูกศร = ปริมาณ</b></td></tr>
+<tr><td>Ribbon chart</td><td>คล้าย stacked area แต่เป็นริบบิ้นแนวตั้ง ดูอันดับที่เปลี่ยน</td></tr>
+<tr><td>Treemap</td><td>ข้อมูลลำดับชั้น เป็นสี่เหลี่ยมซ้อนกัน พื้นที่ ∝ ค่า แสดงได้หลายพันรายการ</td></tr>
+<tr><td>Dendrogram</td><td>แผนภาพต้นไม้จาก <b>hierarchical clustering</b> / Cluster map = heatmap + dendrogram</td></tr>
+<tr><td>Correlogram / Pairplot</td><td>ดูความสัมพันธ์ทุกคู่ตัวแปร แนวทแยง = การกระจายของแต่ละตัว</td></tr>
+<tr><td>Stripplot / Swarmplot</td><td>scatter แบบหมวดหมู่ strip ใช้ jitter / swarm จัดจุดไม่ให้ทับกัน (ไม่เหมาะกับข้อมูลเยอะ)</td></tr>
+<tr><td>Jointplot</td><td>กราฟ 2 ตัวแปรตรงกลาง + กราฟ marginal ของแต่ละตัวที่ขอบ / hexbin ใช้ตอนจุดเยอะ</td></tr>
+<tr><td>Ternary plot</td><td>สัดส่วนของ 3 ตัวแปร บนสามเหลี่ยมด้านเท่า</td></tr>
+<tr><td>Candlestick / OHLC</td><td>กราฟการเงิน Open-High-Low-Close เขียว = ขึ้น, แดง = ลง</td></tr>
+<tr><td>Waterfall</td><td>ข้อมูลการเงิน การบวกลบสะสม</td></tr>
+<tr><td>Funnel</td><td>ขั้นตอนธุรกิจ หาจุดที่คนหลุดหาย</td></tr>
+<tr><td>Pareto</td><td>แท่งเรียงจากมากไปน้อย + เส้นสะสม ใช้หาข้อบกพร่องที่เกิดบ่อยสุด</td></tr>
+<tr><td>Sparkline</td><td>กราฟเส้นจิ๋วแทรกในข้อความ (เช่น หน้าเว็บ SET)</td></tr>
+<tr><td>Choropleth map</td><td>แผนที่ระบายสีตามพื้นที่ แปลว่า "quantity in area"</td></tr>
+<tr><td>Bubble map</td><td>วงกลมขนาดต่าง ๆ บนแผนที่</td></tr>
+<tr><td>Log plot</td><td>ใช้ log scale ยืดค่าน้อยให้เห็นชัด</td></tr>
+<tr><td>Linear regression plot</td><td>เส้น fit + แถบเงา = 95% confidence interval</td></tr>
+</table>
+
+<div class="exam"><b>ออกสอบบ่อย</b> องค์ประกอบ 4 อย่าง (visual cue, coordinate, scale, context) · ลำดับ visual cue (position แม่นสุด, hue น้อยสุด) · bar ต้องเริ่มที่ 0 · donut ใช้ arc length · context 6 ข้อ · เลือกกราฟให้ตรงกับงาน (violin = multimodal, Sankey = flow, treemap = hierarchy, choropleth = ค่าตามพื้นที่)</div>
+</section>
+
+<section class="topic" id="t3">
+<h2><span class="num">3</span> Introduction to AI &amp; Agents <small>Lecture 8 (Russell &amp; Norvig, Berkeley CS188, Duke CS270)</small></h2>
+
+<h3>3.1 ประวัติ AI แบบย่อ</h3>
+<ul>
+<li><b>ก่อนยุค AI</b>: ปรัชญา คณิตศาสตร์ (logic, probability) ประสาทวิทยา เศรษฐศาสตร์ (rationality, game theory) control theory จิตวิทยา ภาษาศาสตร์</li>
+<li>1842: <b>Babbage</b> ออกแบบเครื่องจักรสากล, <b>Ada Lovelace</b> พูดถึง "thinking machine"</li>
+<li>1943: <b>McCulloch &amp; Pitts</b> โมเดลสมองเป็นวงจร Boolean</li>
+<li>1950: <b>Turing</b> เขียน "Computing Machinery and Intelligence" (Turing Test)</li>
+<li><mark>1956: Dartmouth Workshop = จุดกำเนิดอย่างเป็นทางการ ใช้คำว่า "Artificial Intelligence" ครั้งแรก</mark> (John McCarthy, Claude Shannon)</li>
+<li>1950–70: ยุคตื่นเต้น โปรแกรมหมากรุก หมากฮอส (RL) พิสูจน์ทฤษฎีบท / 1965 Robinson: อัลกอริทึม logical reasoning ที่สมบูรณ์</li>
+<li>1970–90: Knowledge-based / 1980–88 <b>Expert systems บูม</b> / 1988–93 ล่ม = <mark>"AI Winter"</mark></li>
+<li>1990–2012: แนวทางสถิติ ความน่าจะเป็น ความไม่แน่นอน, agents และ learning systems</li>
+<li>2012–ปัจจุบัน: Big data, big compute, <b>deep learning</b> AI ใช้ในหลายอุตสาหกรรม</li>
+<li>ความสำเร็จในเกม: Watson ชนะ Jeopardy (2011), DeepMind เล่น Atari ระดับมนุษย์ (2015), <b>AlphaGo ชนะแชมป์โกะ (2016)</b>, Libratus ชนะโป๊กเกอร์ (2017), CyberRunner ชนะเกมเขาวงกต (2023)</li>
+</ul>
+
+<h3>3.2 นิยามของ AI (4 แนวทาง)</h3>
+<table>
+<tr><th></th><th>เหมือนมนุษย์</th><th>มีเหตุผล (Rationally)</th></tr>
+<tr><th>คิด (Think)</th><td>Think like humans</td><td>Think rationally</td></tr>
+<tr><th>ทำ (Act)</th><td>Act like humans (Turing Test)</td><td><mark>Act rationally (วิชานี้ใช้แนวนี้)</mark></td></tr>
+</table>
+<p>เหตุผลที่เลือก act rationally: เน้นการกระทำ ไม่ต้องเถียงเรื่องปรัชญาว่าระบบมีจิตสำนึกไหม และถ้าระบบมีเหตุผลกว่ามนุษย์ได้ ก็ไม่เห็นเสียหาย</p>
+
+<h4>Turing Test vs Chinese Room</h4>
+<ul>
+<li><b>Turing Test</b>: ถ้าคนแยกไม่ออกว่าคุยกับเครื่องหรือคน ถือว่าเครื่องฉลาด / <b>ELIZA</b> (Weizenbaum 1966) เลียนแบบนักจิตบำบัดโดยแค่ทวนคำพูด ก็หลอกคนได้ชั่วคราว (AOLiza เป็นรุ่นใหม่)</li>
+<li>Russell &amp; Norvig: วิศวกรรมการบินไม่ได้ตั้งเป้าสร้าง "เครื่องที่บินเหมือนนกพิราบจนหลอกนกพิราบได้" → Turing Test อาจไม่ใช่เป้าที่ถูก</li>
+<li><b>Chinese Room (Searle 1980)</b>: คนที่ไม่รู้ภาษาจีนนั่งในห้อง มีคู่มือภาษาอังกฤษบอกวิธีตอบอักษรจีน คนข้างนอกเห็นคำตอบสมเหตุสมผล <mark>แต่คนในห้องไม่เข้าใจเลย</mark> → Searle บอกว่าห้องนั้นไม่มีความฉลาด (คน = CPU, คู่มือ = โปรแกรม AI)</li>
+</ul>
+
+<h3>3.3 Rational Agent</h3>
+<ul>
+<li><b>Agent</b> = สิ่งที่ <b>รับรู้ (perceive)</b> และ <b>กระทำ (act)</b> รับรู้ environment ผ่าน <b>sensors</b> กระทำผ่าน <b>actuators</b> (effectors)</li>
+<li><mark>Rational agent เลือกการกระทำที่ทำให้ expected utility สูงสุด</mark></li>
+<li><b>Agent function</b> map ลำดับ percept ไปเป็น action / ทำงานโดย <b>agent program</b> บนเครื่อง</li>
+</ul>
+
+<h4>PEAS: Performance, Environment, Actuators, Sensors</h4>
+<table>
+<tr><th></th><th>Pacman</th><th>Automated taxi</th><th>Medical diagnosis</th></tr>
+<tr><td><b>P</b></td><td>−1/ก้าว, +10 อาหาร, +500 ชนะ, −500 ตาย, +200 กินผี</td><td>รายได้ ลูกค้าพอใจ ค่ารถ ค่าปรับ ประกัน</td><td>สุขภาพผู้ป่วย ต้นทุน ชื่อเสียง</td></tr>
+<tr><td><b>E</b></td><td>กติกาเกม พฤติกรรมผี</td><td>ถนน คนขับอื่น ลูกค้า อากาศ ตำรวจ</td><td>ผู้ป่วย บุคลากร บริษัทประกัน ศาล</td></tr>
+<tr><td><b>A</b></td><td>ซ้าย ขวา ขึ้น ลง</td><td>พวงมาลัย เบรก คันเร่ง จอ/ลำโพง</td><td>หน้าจอ อีเมล</td></tr>
+<tr><td><b>S</b></td><td>เห็นทั้งกระดาน (ยกเว้นเวลา power pellet)</td><td>กล้อง เรดาร์ accelerometer GPS ไมค์</td><td>คีย์บอร์ด เมาส์</td></tr>
+</table>
+
+<h4>Environment types</h4>
+<ul>
+<li><b>Fully / Partially observable</b>: เห็นสภาพทั้งหมดไหม</li>
+<li><b>Single-agent / Multi-agent</b></li>
+<li><b>Deterministic / Stochastic</b>: ผลของการกระทำแน่นอนไหม</li>
+<li><b>Static / Dynamic</b>: โลกเปลี่ยนระหว่างคิดไหม</li>
+<li><b>Discrete / Continuous</b></li>
+<li>Known physics? Known performance measure?</li>
+</ul>
+<div class="formula">
+<b>Environment กำหนดการออกแบบ agent</b><br>
+Partially observable → ต้องมี <b>memory (internal state)</b><br>
+Stochastic → ต้องเตรียมรับเหตุไม่คาดฝัน (contingencies)<br>
+Multi-agent → อาจต้องทำตัว <b>สุ่ม</b><br>
+Static → มีเวลาคิดตัดสินใจ<br>
+Continuous time → ต้องเป็น controller ที่ทำงานต่อเนื่อง<br>
+Unknown physics → ต้อง <b>explore</b><br>
+Unknown performance measure → ต้องสังเกต/ถามมนุษย์
+</div>
+
+<h4>ประเภท Agent</h4>
+<ol>
+<li><b>Simple reflex agent</b>: ใช้กฎ <b>condition-action</b> ดูแค่ตอนนี้ (เช่น GoWestAgent ไปทางตะวันตกถ้าไปได้ ไม่งั้นหยุด)</li>
+<li><b>Reflex agent with state</b>: เพิ่ม internal state รู้ว่าโลกเปลี่ยนอย่างไรและการกระทำมีผลอย่างไร</li>
+<li><b>Goal-based agent</b>: คิดว่า "ถ้าทำ A แล้วจะเป็นอย่างไร" เทียบกับ <b>goals</b></li>
+</ol>
+<p>Pacman ทำเป็น reflex agent ล้วนไม่ได้ เพราะ <b>ไม่ fully observable</b> (ไม่รู้เวลา power pellet) ถ้าไม่ติดเรื่องนี้ก็ทำ lookup table ได้ในทางทฤษฎี แต่ใหญ่มาก</p>
+
+<h3>3.4 AI จริงเป็นอย่างไร</h3>
+<ul>
+<li>General-purpose AI แบบหุ่นยนต์ในหนัง <b>ยากมาก</b> / Special-purpose AI ทำได้มากกว่า (หมากรุก แปลภาษา รู้จำเสียงและภาพ วินิจฉัยโรค)</li>
+<li><mark>งานที่นิยามชัดและมนุษย์ต้องใช้การศึกษา (หมากรุก ตรรกะ ความน่าจะเป็น) AI มักทำได้</mark> งานยุ่งเหยิงคลุมเครือที่มนุษย์ทำได้เองโดยธรรมชาติกลับยากกว่า</li>
+<li>AI ยังขาด: ความเข้าใจโลกกว้าง ๆ, common sense, การเรียนจากตัวอย่างน้อย, ความคิดสร้างสรรค์นอกกรอบ</li>
+<li>มนุษย์เก่งกว่าใน: หาทางออกในสภาพยุ่งเหยิง, ปรับตัว/ประเมินตัวเอง, analogical reasoning และ transfer learning, อธิบายเหตุผลตัวเอง, อารมณ์ขัน</li>
+<li>หัวข้อ AI: Search (Rubik's cube), Constraint satisfaction (จัดตารางประชุม), Game playing, Logic, Planning (คิดย้อนจากเป้าหมาย), Probability &amp; decision theory</li>
+<li><b>Modern AI</b>: เป็นวิทยาศาสตร์และคณิตศาสตร์มากขึ้น สัญญาเกินจริงน้อยลง แบ่งเป็นสาขาย่อย เชื่อมกับสาขาข้างเคียง</li>
+<li>ตัวอย่าง AI ที่ไม่หวือหวาแต่มีค่า: DARPA บอกว่าระบบวางแผน logistics ช่วงสงครามอ่าวปี 1991 ช่วยประหยัดได้มากกว่าเงินที่ DARPA ลงทุนใน AI มาทั้งหมด</li>
+</ul>
+
+<div class="exam"><b>ออกสอบบ่อย</b> Dartmouth 1956 · AI Winter (1988–93) · 4 นิยามของ AI · rational agent = maximize expected utility · เขียน PEAS ของระบบที่โจทย์ให้ · บอกชนิด environment · partially observable ต้องมี memory · Chinese Room vs Turing Test · ประเภท agent</div>
+</section>
+
+<section class="topic" id="t4">
+<h2><span class="num">4</span> AI Search <small>Lecture 9 Notes (Harvard CS50 AI)</small></h2>
+
+<h3>4.1 หัวข้อใน CS50 AI</h3>
+<p>Search (หาทางแก้ เช่น แอปนำทาง) · Knowledge (แทนความรู้และอนุมาน) · Uncertainty (ความน่าจะเป็น) · Optimization (หาวิธีที่ดีที่สุด) · Learning (ดีขึ้นจากข้อมูล เช่น กรอง spam) · Neural Networks · Language (NLP)</p>
+
+<h3>4.2 คำศัพท์ของ Search Problem</h3>
+<table>
+<tr><td><b>Agent</b></td><td>สิ่งที่รับรู้สภาพแวดล้อมและกระทำต่อมัน</td></tr>
+<tr><td><b>State</b></td><td>สภาพหนึ่งของ agent ในสิ่งแวดล้อม (เช่น การเรียงเลขใน 15-puzzle)</td></tr>
+<tr><td><b>Initial state</b></td><td>สภาพเริ่มต้น</td></tr>
+<tr><td><b>Actions(s)</b></td><td>ฟังก์ชันคืนชุด action ที่ทำได้ใน state s (15-puzzle: 4 ถ้าช่องว่างอยู่กลาง, 3 ถ้าติดขอบ, 2 ถ้าอยู่มุม)</td></tr>
+<tr><td><b>Transition model</b></td><td><b>Result(s, a)</b> คืน state ใหม่หลังทำ a ใน s</td></tr>
+<tr><td><b>State space</b></td><td>ทุก state ที่ไปถึงได้จาก initial state (15-puzzle มี 16!/2) วาดเป็น directed graph</td></tr>
+<tr><td><b>Goal test</b></td><td>เช็คว่าถึงเป้าหมายหรือยัง</td></tr>
+<tr><td><b>Path cost</b></td><td>ต้นทุนตัวเลขของเส้นทาง</td></tr>
+<tr><td><b>Solution</b></td><td>ลำดับ action จาก initial ไป goal / <b>Optimal solution</b> = path cost ต่ำสุด</td></tr>
+</table>
+<p><b>Node</b> เก็บ 4 อย่าง: state, parent node, action ที่ใช้มาถึง, path cost จากจุดเริ่ม (เก็บ parent ไว้เพื่อย้อนรอยหาเส้นทาง)</p>
+<p><b>Frontier</b> คือกลไกจัดการ node:</p>
+<ol>
+<li>ถ้า frontier ว่าง → <b>ไม่มีคำตอบ</b> หยุด</li>
+<li>เอา node ออกจาก frontier</li>
+<li>ถ้าเป็น goal → คืนคำตอบ / ถ้าไม่ใช่ → expand node ใส่ node ลูกเข้า frontier และใส่ node ปัจจุบันลง <b>explored set</b></li>
+</ol>
+
+<h3>4.3 Uninformed Search (ไม่รู้อะไรเพิ่มเกี่ยวกับปัญหา)</h3>
+<table>
+<tr><th></th><th>DFS (Depth-First)</th><th>BFS (Breadth-First)</th></tr>
+<tr><td>Frontier</td><td><mark>Stack: Last-In First-Out</mark></td><td><mark>Queue: First-In First-Out</mark></td></tr>
+<tr><td>วิธีค้น</td><td>ลงลึกทางเดียวให้สุดก่อน แล้วค่อยเปลี่ยนทาง</td><td>ไปทีละก้าวทุกทิศพร้อมกัน</td></tr>
+<tr><td>ข้อดี</td><td>ถ้าโชคดีเลือกทางถูก <b>เร็วที่สุด</b></td><td><b>รับประกันว่าได้ optimal solution</b></td></tr>
+<tr><td>ข้อเสีย</td><td>อาจได้คำตอบที่ <b>ไม่ optimal</b> / แย่สุดสำรวจทุกทาง</td><td>เกือบแน่นอนว่าช้ากว่าเวลาน้อยสุด / แย่สุดช้าสุด</td></tr>
+<tr><td>หากุญแจ</td><td>ค้นกางเกงทุกกระเป๋าจนหมดก่อน</td><td>กระเป๋าขวา → ลิ้นชัก → โต๊ะ → วนกลับมากระเป๋าซ้าย</td></tr>
+<tr><td>remove()</td><td><code>frontier[-1]</code> (ตัวท้าย)</td><td><code>frontier[0]</code> (ตัวแรก)</td></tr>
+</table>
+
+<h3>4.4 Informed Search (ใช้ความรู้เพิ่ม = heuristic)</h3>
+<h4>Greedy Best-First Search</h4>
+<ul>
+<li>expand node ที่ <b>ดูใกล้ goal ที่สุด</b> ตาม heuristic <b>h(n)</b></li>
+<li>ตัวอย่าง h(n): <b>Manhattan distance</b> (นับก้าว ขึ้น/ลง/ซ้าย/ขวา ไม่สนกำแพง)</li>
+<li>heuristic อาจผิด ทำให้เดินทางอ้อมได้ ประสิทธิภาพขึ้นกับว่า heuristic ดีแค่ไหน</li>
+</ul>
+<h4>A* Search</h4>
+<ul>
+<li>ใช้ <mark>f(n) = g(n) + h(n)</mark> &nbsp; g(n) = ต้นทุนที่จ่ายมาแล้ว, h(n) = ต้นทุนที่คาดว่าเหลือ</li>
+<li>ถ้าค่ารวมเกินทางเลือกก่อนหน้า จะทิ้งทางนี้กลับไปทางเดิม ไม่หลงไปทางยาวที่ h(n) หลอก</li>
+<li>A* <b>optimal</b> เมื่อ h(n) เป็น:
+<ol><li><b>Admissible</b>: <mark>ไม่ประเมินเกินต้นทุนจริง (never overestimate)</mark></li>
+<li><b>Consistent</b>: h(n) ≤ h(n') + c สำหรับทุก node n และ successor n' ที่มี step cost c</li></ol></li>
+</ul>
+
+<h3>4.5 Adversarial Search (มีคู่ต่อสู้)</h3>
+<h4>Minimax</h4>
+<ul>
+<li>ฝั่งหนึ่งชนะ = +1, อีกฝั่ง = −1, เสมอ = 0 / <b>MAX</b> พยายามได้คะแนนสูงสุด, <b>MIN</b> พยายามได้ต่ำสุด</li>
+<li>ฟังก์ชันใน Tic-Tac-Toe: <b>S₀</b> (initial), <b>Player(s)</b> (ตาใคร), <b>Actions(s)</b>, <b>Result(s,a)</b>, <b>Terminal(s)</b> (จบเกมหรือยัง), <b>Utility(s)</b> (คืน −1, 0, 1 สำหรับ terminal state)</li>
+<li>จำลองเกมแบบ recursive จนถึง terminal state แล้วส่งค่ากลับขึ้นมา สลับ max/min</li>
+</ul>
+<div class="formula">
+Max-Value(state): v = −∞; ถ้า Terminal → return Utility; สำหรับทุก action: v = max(v, Min-Value(Result(state, action)))<br>
+Min-Value(state): v = +∞; ถ้า Terminal → return Utility; สำหรับทุก action: v = min(v, Max-Value(Result(state, action)))
+</div>
+<h4>Alpha-Beta Pruning</h4>
+<p>ข้ามการคำนวณกิ่งที่ <b>รู้แน่แล้วว่าแย่กว่า</b> ตัวอย่าง: MAX มี action แรกได้ 4 แล้ว ตอนดู action ที่สอง พบว่า MIN มีทางเลือกได้ 3 → ไม่ต้องดูกิ่งที่เหลือของ action นี้ เพราะ MIN จะให้ ≤ 3 ซึ่งแย่กว่า 4 อยู่แล้ว (ค่าที่เหลือจะเป็น 10 หรือ −10 ก็ไม่มีผล)</p>
+<h4>Depth-Limited Minimax</h4>
+<ul>
+<li>Tic-Tac-Toe มี <b>255,168</b> เกมที่เป็นไปได้ / หมากรุกมี <b>10<sup>29000</sup></b> → คำนวณทั้งหมดไม่ได้</li>
+<li>มองล่วงหน้าแค่จำนวนตาที่กำหนด แล้วใช้ <mark>evaluation function</mark> ประเมินค่าของ state ที่ยังไม่จบเกม (เช่น ดูหมากที่เหลือและตำแหน่ง) evaluation function ยิ่งดี minimax ยิ่งดี</li>
+</ul>
+
+<div class="exam"><b>ออกสอบบ่อย</b> DFS = stack (LIFO), BFS = queue (FIFO) · BFS ได้ optimal, DFS ไม่รับประกัน · uninformed vs informed · Greedy ใช้ h(n), A* ใช้ g(n)+h(n) · admissible = ไม่ overestimate · minimax / alpha-beta ตัดกิ่ง · depth-limited ต้องใช้ evaluation function</div>
+</section>
+
+<section class="topic" id="t5">
+<h2><span class="num">5</span> Introduction to AI (WTTC/Microsoft) <small>Lecture 9 Notes</small></h2>
+
+<h3>5.1 เหตุการณ์สำคัญ</h3>
+<ul>
+<li><b>1956</b> Dartmouth Conference ใช้คำว่า AI ครั้งแรก</li>
+<li><b>1997</b> IBM <b>Deep Blue</b> ชนะแชมป์หมากรุก Garry Kasparov</li>
+<li><b>2011</b> IBM <b>Watson</b> ชนะเกมโชว์ Jeopardy</li>
+<li><b>AlphaFold</b> (Google DeepMind) ทำนายโครงสร้าง 3 มิติของโปรตีนเกือบทุกตัวในร่างกายมนุษย์</li>
+<li><b>2018</b> ภาพ AI "Edmond de Belamy" ขายที่ Christie's $432,500 เป็นงานศิลปะ AI ชิ้นแรกที่ขายในการประมูล</li>
+<li><b>2018</b> LeCun, Hinton, Bengio ("Godfathers of AI") ได้ <b>Turing Award</b></li>
+<li><b>พ.ย. 2022</b> <b>ChatGPT</b> (OpenAI) มีผู้ใช้ 100 ล้านคนใน 2 เดือน</li>
+<li><b>2017</b> Google paper <b>"Attention Is All You Need"</b> เปิดตัว <b>Transformer</b> ต้นกำเนิด Generative AI</li>
+<li><b>พ.ย. 2023</b> UK จัด AI Safety Summit ครั้งแรกของโลก / EU ทำ <b>AI Act</b></li>
+<li>ความเสี่ยงที่เห็นแล้ว: deepfake (ภาพปลอมพระสันตะปาปาใส่เสื้อพัฟเฟอร์), Hollywood strike 2023, disinformation ในการเลือกตั้ง</li>
+</ul>
+
+<h3>5.2 AI คืออะไร และทำไมมาแรงตอนนี้</h3>
+<ul>
+<li>Oxford: AI คือ "ความสามารถของคอมพิวเตอร์หรือเครื่องจักรในการแสดง <b>พฤติกรรมที่ฉลาด</b>" และเป็น <b>multi-use technology</b> แบบเดียวกับไฟฟ้า</li>
+<li><mark>3 องค์ประกอบ: Algorithms + Data + Compute</mark>
+<ul><li>Algorithms บอกคอมพิวเตอร์ว่า <b>ทำอะไร</b> (สมองของ AI)</li>
+<li>Data บอกว่า <b>เรียนอะไร</b> (เชื้อเพลิง "Data is the new oil")</li>
+<li>Computing power ให้ <b>พลัง</b> เรียนรู้และตัดสินใจ</li></ul></li>
+</ul>
+
+<h3>5.3 Traditional Programming vs AI</h3>
+<ul>
+<li><b>Traditional</b>: มนุษย์เขียนกฎ <b>IF-THEN-ELSE</b> เอง (คล้าย decision tree) อ่านเข้าใจและแก้ได้ แต่กฎจะ <b>ใหญ่และซับซ้อนเกินไป</b> เหมาะกับงานที่กฎชัดและไม่ค่อยเปลี่ยน เช่น เครื่องคิดภาษี</li>
+<li><b>AI</b>: <mark>เรียนวิธีแก้ปัญหาจาก training data</mark> ไม่ได้เขียนทีละขั้น เช่น หมอ AI เรียนจากภาพสแกนนับล้าน (งานวิจัยสวีเดน 2023: ตรวจมะเร็งเต้านมได้เท่ารังสีแพทย์ 2 คน ลดงาน 50% เจอมะเร็งเพิ่ม 20%)</li>
+<li><b>Black box</b>: ตรวจได้ว่าผลถูก แต่ไม่รู้ว่าได้ผลมาอย่างไร → <mark>Explainable AI (XAI)</mark> พยายามเปลี่ยน black box เป็น glass box เพื่อสร้างความเชื่อใจ</li>
+</ul>
+
+<h3>5.4 Machine Learning, Deep Learning และวิธี train</h3>
+<ul>
+<li><b>Machine Learning</b>: เรียนจากข้อมูลจำนวนมาก ดีขึ้นเมื่อได้ข้อมูลมากขึ้นหรือดีขึ้น ใช้ทำนายและจับ pattern</li>
+<li><b>Deep Learning</b>: <mark>ส่วนย่อยของ ML</mark> ใช้ Artificial Neural Networks (ANN) เลียนแบบสมอง เก่งงานซับซ้อน</li>
+</ul>
+<table>
+<tr><th>วิธี train</th><th>หลักการ</th><th>ตัวอย่าง</th></tr>
+<tr><td><b>Supervised</b></td><td>เทียบผลกับคำตอบที่ถูก ข้อมูลมี <b>label</b></td><td>รูปที่ติดป้ายหมา/แมว</td></tr>
+<tr><td><b>Unsupervised</b></td><td>หา pattern เอง ข้อมูล <b>ไม่มี label</b></td><td>หาขอบ รูปร่าง สีที่เหมือนกัน</td></tr>
+<tr><td><b>Reinforcement</b></td><td><b>ลองผิดลองถูก</b> ได้รางวัลหรือถูกลงโทษ</td><td>ทายถูกได้รางวัล ทายผิดโดนลงโทษ</td></tr>
+</table>
+
+<h3>5.5 Data</h3>
+<ul>
+<li>ปี 2025 คาดว่าโลกสร้างข้อมูล 175 zettabytes/ปี (เพิ่ม 175 เท่าจากปี 2010)</li>
+<li>หน่วย: KB 10³, MB 10⁶, GB 10⁹, TB 10¹², PB 10¹⁵, EB 10¹⁸, ZB 10²¹ / ปี 2022 เพิ่ม <b>Ronnabyte 10²⁷</b> และ <b>Quettabyte 10³⁰</b></li>
+<li>ข้อมูลระเบิดจาก 3 สาเหตุ: อุปกรณ์เชื่อมต่อเยอะขึ้น (29.3 พันล้านเครื่อง), social media, เทคโนโลยีเก็บข้อมูลใหม่/IoT</li>
+<li><b>Big Data: 4 V's = Volume, Velocity, Variety, Veracity</b></li>
+<li>Big data ช่วย AI 7 ด้าน: training data, feature extraction, model performance, predictive analytics, personalisation, NLP, real-time decision making</li>
+<li><b>Data warehouse</b> = ข้อมูล <mark>structured</mark> จัดระเบียบ (เหมือนตู้เอกสาร) / <b>Data lake</b> = ข้อมูล <mark>unstructured</mark> ทุกชนิด (ห้องใหญ่โยนอะไรก็ได้) / <b>Data lakehouse</b> = รวมข้อดีทั้งสอง</li>
+</ul>
+
+<h3>5.6 Compute</h3>
+<ul>
+<li><b>Moore's Law</b> (Gordon Moore, Intel): จำนวนทรานซิสเตอร์บนชิปเพิ่มเป็น 2 เท่าทุก ~2 ปี</li>
+<li><b>GPU</b> (NVIDIA ทำให้แพร่หลายยุค 90) ประมวลผล <mark>แบบขนาน (parallel)</mark> เหมาะกับ deep learning</li>
+<li><b>TPU</b> (Google, 2016) เชี่ยวชาญ <b>matrix calculation</b> เปรียบเทียบ: CPU พิมพ์ทีละตัวอักษร, GPU ทีละบรรทัด, TPU ทีละหน้า</li>
+<li>TSMC ผลิตชิป ~55% ของโลก, Samsung ~15% / NVIDIA เป็นบริษัท <b>fabless</b> (ออกแบบแต่ไม่ผลิตเอง)</li>
+<li><b>Exascale</b> = 10¹⁸ การคำนวณต่อวินาที (exaflop) / UK ลงทุน £900 ล้านสร้าง Isambard AI</li>
+<li><b>Compute</b> = ทั้งระบบ cloud: ประมวลผล หน่วยความจำ เครือข่าย storage / บริษัททั่วไปไม่ต้องมี supercomputer เอง ใช้โมเดล pre-trained แล้ว <b>fine-tune</b> ได้</li>
+</ul>
+
+<h3>5.7 การแบ่งประเภท AI (3 แบบ)</h3>
+<p><b>1. ตามวิธีเรียน</b>: ML / DL และ supervised / unsupervised / reinforcement</p>
+<p><b>2. ตามความสามารถ</b></p>
+<ul>
+<li><b>ANI (Narrow / Weak AI)</b>: ทำได้เฉพาะงาน เช่น ลำโพงอัจฉริยะ AI ตรวจมะเร็ง (เล่นหมากรุกไม่ได้) <mark>AI ทุกวันนี้เป็น ANI</mark></li>
+<li><b>AGI (General / Strong AI)</b>: ทำงานทางปัญญาได้ทุกอย่างเหมือนมนุษย์ทั่วไป <b>ยังไม่มี</b> (Microsoft บอกว่าแชตบอตมี "sparks of AGI") ต้องมี <b>embodiment</b> ด้วย</li>
+<li><b>ASI (Super Intelligence)</b>: เหนือกว่ามนุษย์</li>
+</ul>
+<p><b>3. ตามหน้าที่ (functionality)</b></p>
+<ul>
+<li><b>Expert System</b>: <mark>Knowledge base</mark> (กฎและข้อเท็จจริงของสาขา) + <mark>Inference engine</mark> (ใช้เหตุผล) ข้อดี: ประหยัดเวลาและเงิน, บริการเฉพาะบุคคล, ความรู้จากผู้เชี่ยวชาญหลายคน</li>
+<li><b>Predictive AI</b>: ใช้ข้อมูลอดีตและปัจจุบันทำนายอนาคต เช่น พยากรณ์อากาศ ทำนายเที่ยวบินล่าช้า</li>
+<li><b>Generative AI</b>: สร้างเนื้อหาใหม่ (ข้อความ ภาพ วิดีโอ เสียง) จาก <b>prompt</b></li>
+</ul>
+<h4>Data Analytics 4 แบบ</h4>
+<table>
+<tr><td><b>Descriptive</b></td><td><b>WHAT / WHERE / WHEN</b> เกิดอะไร (dashboard, report)</td></tr>
+<tr><td><b>Diagnostic</b></td><td><b>WHY</b> ทำไมถึงเกิด หาสาเหตุ</td></tr>
+<tr><td><b>Predictive</b></td><td>จะเกิดอะไรต่อ</td></tr>
+<tr><td><b>Prescriptive</b></td><td><b>HOW</b> ควรทำอย่างไร</td></tr>
+</table>
+
+<h3>5.8 Generative AI และศัพท์สำคัญ</h3>
+<ul>
+<li><b>Foundation model</b>: โมเดลที่ train บนข้อมูลกว้าง ใช้ต่อได้หลายงาน (EU เรียก General Purpose AI ซึ่ง <mark>ไม่ใช่ AGI</mark>)</li>
+<li><b>LLM</b>: foundation model ประเภทหนึ่ง สร้างข้อความเหมือนมนุษย์ เป็นโมเดลเบื้องหลังแชตบอต / LLM กับ Generative AI <b>ไม่ใช่สิ่งเดียวกัน</b> LLM คือโมเดลที่ขับความสามารถด้านภาษาของระบบ Gen AI</li>
+<li><b>Corpus</b> = ชุดเอกสารขนาดใหญ่ที่ใช้ train</li>
+<li><b>Prompt</b> ประกอบด้วย Task, Context, Constraints / <b>Prompt engineering</b> = ทดลองปรับ prompt ให้ได้ผลดีและปลอดภัยขึ้น</li>
+<li><mark><b>Hallucination</b> = ผลลัพธ์ที่ดูจริงแต่ผิด</mark> เกิดได้ทั้ง predictive และ generative มักเกิดเมื่อ train ด้วยข้อมูลไม่ครบหรือไม่ถูก ต้องตรวจสอบเสมอ (แต่ช่วยงานสร้างสรรค์ได้)</li>
+<li><b>Token</b>: <mark>1 token ≈ 0.75 คำ</mark> (100 tokens ≈ 75 คำ) ถ้า limit 2000 tokens และ prompt ใช้ 100 → ตอบได้สูงสุด 1900 tokens (~1425 คำ)</li>
+<li><b>Parameters</b>: ขนาดโมเดล เช่น Falcon 7B = 7 พันล้าน parameters ยิ่งเยอะยิ่งเก่งแต่ใช้ทรัพยากรมาก</li>
+<li><b>Alignment</b> = ทำให้เป้าหมายและพฤติกรรม AI ตรงกับคุณค่ามนุษย์ / <b>Guardrails</b> = แนวทาง กฎ ข้อจำกัด ป้องกัน AI ก่ออันตราย</li>
+<li><b>Embodiment</b> = ให้ AI มีร่าง (หุ่นยนต์ หรืออวตารใน metaverse)</li>
+<li><b>Fine-tuning</b> = ปรับโมเดลที่ train แล้วด้วยข้อมูลเฉพาะของเรา</li>
+</ul>
+
+<h3>5.9 Digital Divide &amp; AI Skills Gap</h3>
+<ul>
+<li>ITU: <b>34%</b> ของโลก (2.6 พันล้านคน) ไม่เคยใช้อินเทอร์เน็ต ในประเทศพัฒนาน้อยสุดสูงถึง 64%</li>
+<li>Randstad: มีแค่ <b>13%</b> ของคนทำงานที่ได้อบรม AI ใน 12 เดือน แต่ประกาศงานที่ต้องใช้ทักษะ AI เพิ่ม 20 เท่า</li>
+<li>IBM: ผู้บริหารคาดว่าพนักงานอย่างน้อย 40% ต้อง reskill ใน 3 ปี / IBM ตั้งเป้าอบรม 2 ล้านคนภายในสิ้นปี 2026</li>
+<li>William Gibson: "the future is already here, it's just not evenly distributed yet"</li>
+</ul>
+
+<div class="exam"><b>ออกสอบบ่อย</b> Algorithms + Data + Compute · Traditional (IF-THEN) vs AI (learn from data) · black box / XAI · supervised / unsupervised / RL · ANI / AGI / ASI · Expert system = knowledge base + inference engine · analytics 4 แบบ (what, why, predict, how) · 4V · warehouse vs lake · GPU parallel, TPU matrix · hallucination · 1 token ≈ 0.75 คำ</div>
+</section>
+
+<section class="topic" id="t6">
+<h2><span class="num">6</span> Introduction to Machine Learning <small>Lecture 10 (U of Toronto CSC311) + Andrew Ng Supplement 1 &amp; 2</small></h2>
+
+<h3>6.1 Learning คืออะไร</h3>
+<div class="formula"><b>Tom Mitchell</b>: โปรแกรมเรียนรู้จาก <b>ประสบการณ์ E</b> กับ <b>งาน T</b> และ <b>ตัววัดผล P</b> ถ้าผลงานใน T ที่วัดด้วย P <b>ดีขึ้น</b> เมื่อมี E มากขึ้น</div>
+<div class="formula"><b>Arthur Samuel (1959)</b>: ML คือ "สาขาที่ทำให้คอมพิวเตอร์เรียนรู้ได้โดย <b>ไม่ต้องเขียนโปรแกรมสั่งตรง ๆ</b>"</div>
+<p><b>ทำไมต้องใช้ ML</b>: เขียนโปรแกรมเองยาก (การมองเห็น เสียงพูด) / ระบบต้องปรับตามสภาพแวดล้อมที่เปลี่ยน (spam) / อยากให้เก่งกว่าโปรแกรมเมอร์ / เรื่อง privacy และ fairness</p>
+
+<h3>6.2 ML vs Statistics vs AI vs Data Science</h3>
+<ul>
+<li><b>ML vs Statistics</b>: ใช้คณิตศาสตร์คล้ายกัน แต่ stats เน้น <b>การตีความและความเข้มงวดทางคณิต</b> ช่วยนักวิทย์และผู้กำหนดนโยบายสรุปผล / ML เน้น <mark>ความแม่นในการทำนาย การขยายขนาด และความเป็นอิสระ (autonomous agents)</mark></li>
+<li><b>AI ไม่จำเป็นต้องเป็นระบบที่เรียนรู้</b> เช่น symbolic reasoning, rule-based, tree search / ระบบที่เรียนจากข้อมูลยืดหยุ่นกว่า เก่งเรื่อง pattern recognition</li>
+<li><b>ML vs Data Science</b> (Andrew Ng): ML ได้ผลเป็น <b>ระบบ AI ที่ทำงานอยู่</b> (เว็บ แอป) / Data science ได้ผลเป็น <b>insight</b> เช่น "บ้านที่รีโนเวตใหม่ราคาสูงกว่า 15%" ใช้ช่วยตัดสินใจ</li>
+<li>การเรียนของมนุษย์ใช้ข้อมูลน้อยมาก (data efficient) และทำหลายอย่างพร้อมกัน ML ไม่ต้องเหมือนมนุษย์ อาจยืมไอเดีย เช่น neural network และเก่งกว่าหรือแย่กว่าคนก็ได้</li>
+</ul>
+
+<h3>6.3 ประเภทของ ML</h3>
+<ul>
+<li><b>Supervised</b>: มีตัวอย่างพร้อม <b>label</b> ที่ถูก</li>
+<li><b>Unsupervised</b>: ไม่มี label หา pattern ที่น่าสนใจเอง</li>
+<li><b>Reinforcement</b>: agent โต้ตอบกับโลก เรียนรู้เพื่อให้ได้ <b>reward</b> สูงสุด</li>
+</ul>
+<p>ใน supervised: <b>Regression</b> → t เป็นจำนวนจริง (ราคาหุ้น) / <b>Classification</b> → t เป็นค่าในเซตจำกัด {1,…,C}</p>
+<p>Andrew Ng: supervised learning คือการเรียน <mark>A → B (input → output)</mark></p>
+<table>
+<tr><th>Input (A)</th><th>Output (B)</th><th>งาน</th></tr>
+<tr><td>email</td><td>spam? (0/1)</td><td>spam filtering</td></tr>
+<tr><td>audio</td><td>text</td><td>speech recognition</td></tr>
+<tr><td>English</td><td>Chinese</td><td>machine translation</td></tr>
+<tr><td>ad, user info</td><td>click? (0/1)</td><td>online advertising</td></tr>
+<tr><td>image, radar</td><td>ตำแหน่งรถคันอื่น</td><td>self-driving car</td></tr>
+<tr><td>image of phone</td><td>defect? (0/1)</td><td>visual inspection</td></tr>
+</table>
+<p><b>Why now?</b> ยิ่งข้อมูลมาก neural network ใหญ่ยิ่งได้ประสิทธิภาพสูง ขณะที่ AI แบบดั้งเดิมถึงจุดอิ่มตัว</p>
+
+<h3>6.4 ประวัติ ML</h3>
+<ul>
+<li>1957 Perceptron (ทำเป็นวงจร) / 1959 Arthur Samuel โปรแกรมหมากฮอสที่ชนะตัวเขาเอง</li>
+<li>1969 Minsky &amp; Papert หนังสือ <i>Perceptrons</i> ชี้ข้อจำกัดของโมเดลเชิงเส้น</li>
+<li>1984 Valiant: PAC learning / <b>1988 Backpropagation</b> ถูกค้นพบใหม่โดย Hinton และคณะ / 1988 Judea Pearl: Bayesian networks</li>
+<li>1990s "AI Winter" แต่ก็เป็นยุคทองของ ML: SVM, kernels, boosting, convolutional networks, RL</li>
+<li>2000s สาขาประยุกต์ (vision, NLP) หันมาใช้ ML / 2010s deep learning / 2016 AlphaGo / 2020 GPT-3 / ปัจจุบันสนใจผลกระทบด้านจริยธรรม</li>
+</ul>
+
+<h3>6.5 ML Workflow (Toronto)</h3>
+<ol>
+<li>ควรใช้ ML ไหม (มี pattern ไหม แก้ด้วยสูตรได้ไหม มีข้อมูลไหม)</li>
+<li>รวบรวมและจัดข้อมูล (preprocessing, cleaning, visualizing)</li>
+<li>ตั้ง <b>baseline</b></li>
+<li>เลือก model, loss, regularization</li>
+<li>Optimization</li>
+<li>Hyperparameter search</li>
+<li>วิเคราะห์ผลและข้อผิดพลาด แล้ววนกลับไปข้อ 4 หรือ 2</li>
+</ol>
+<p>เครื่องมือ: NumPy (vectorize), PyTorch, TensorFlow, JAX (automatic differentiation, รองรับ GPU) เรียนสูตรเองไว้เพื่อ debug เวลาเกิดปัญหา / ลอง logistic regression ก่อนสร้าง deep net</p>
+
+<h3>6.6 Nearest Neighbors (Toronto)</h3>
+<ul>
+<li>แปลง input เป็น <b>vector</b> ใน ℝᵈ เพื่อใช้พีชคณิตเชิงเส้นได้ / training set = {(x⁽¹⁾,t⁽¹⁾),…,(x⁽ᴺ⁾,t⁽ᴺ⁾)}</li>
+<li><b>1-NN</b>: หาจุดใน training set ที่ใกล้ที่สุด แล้วคัดลอก label (ไม่ต้องถอด √ เพราะลำดับไม่เปลี่ยน) / แบ่งพื้นที่เป็น <b>Voronoi diagram</b>, เส้นแบ่ง = <b>decision boundary</b></li>
+<li>1-NN ไวต่อ noise/label ผิด → ใช้ <b>k-NN</b> ให้ k ตัวโหวต</li>
+<li><mark>k เล็ก: จับรายละเอียดได้ แต่อาจ overfit / k ใหญ่: เสถียร แต่อาจ underfit</mark> / กฎ: k &lt; √n / เลือก k ด้วย validation set</li>
+<li><b>k เป็น hyperparameter</b> (fit ในอัลกอริทึมเองไม่ได้) ปรับด้วย <b>validation set</b> ส่วน <b>test set</b> ใช้ตอนท้ายสุดเพื่อวัด <b>generalization error</b></li>
+<li><b>Curse of Dimensionality</b>: มิติสูง จุดส่วนใหญ่อยู่ห่างกันและห่างพอ ๆ กัน ต้องใช้จุด O((1/ε)ᵈ) / ข้อดีคือข้อมูลจริง (เช่น รูป) มักมี intrinsic dimension ต่ำ</li>
+<li><b>Normalization</b>: x̃ = (x − μ)/σ ให้ mean 0, variance 1 (แต่บางงาน scale ก็มีความหมาย)</li>
+<li><b>ต้นทุน</b>: train = 0 คำนวณ / test ต่อ query = O(ND) + sort O(N log N) และต้องเก็บข้อมูลทั้งหมด</li>
+<li>สรุป: ทำงานทั้งหมดตอน test (แทบไม่มี learning), ควบคุมความซับซ้อนด้วย k, เจอ curse of dimensionality</li>
+</ul>
+
+<h3>6.7 Andrew Ng: AI for Everyone</h3>
+<ul>
+<li>AI สร้างมูลค่า <b>$13 ล้านล้าน</b> ภายในปี 2030 (McKinsey)</li>
+<li><b>ANI</b> (เช่น smart speaker, รถไร้คนขับ, web search) ก้าวหน้ามาก / <b>AGI</b> ยังห่างไกล</li>
+<li><b>Data</b>: ได้มาจาก labeling เอง, สังเกตพฤติกรรมผู้ใช้, ดาวน์โหลดหรือ partnership / อย่าโยนข้อมูลให้ทีม AI แล้วคิดว่ามีค่าเอง / <mark>Garbage in, garbage out</mark> / ปัญหา: label ผิด, ค่าหาย, ข้อมูลหลายชนิด (structured vs unstructured)</li>
+<li>Neural network ได้แรงบันดาลใจจากสมอง แต่การทำงานแทบไม่เกี่ยวกับสมองจริง</li>
+<li><b>AI Transformation 5 ขั้น</b>: 1) ทำ pilot project 2) สร้างทีม AI ภายใน 3) อบรม AI ทั่วองค์กร 4) วางกลยุทธ์ AI 5) สื่อสารภายในและภายนอก</li>
+<li><mark>"อะไรที่คนทำได้ด้วยการคิด 1 วินาที เราน่าจะ automate ได้แล้วหรือเร็ว ๆ นี้"</mark></li>
+<li>ML ทำได้ดีเมื่อ: เรียน concept ง่าย และ มีข้อมูลเยอะ / ทำได้แย่เมื่อ: เรียนสิ่งซับซ้อนจากข้อมูลน้อย หรือเจอข้อมูลชนิดใหม่ที่ไม่เคยเรียน</li>
+<li>ตัวอย่าง: วินิจฉัยปอดอักเสบจาก ~10,000 ภาพที่มี label ได้ แต่จากตำรา 10 ภาพไม่ได้ / รถไร้คนขับจับรถคันอื่นได้ แต่ดูท่าทางมือคนโบกรถหรือคนขับจักรยานยากกว่า</li>
+</ul>
+
+<h3>6.8 Andrew Ng: Building AI Projects</h3>
+<table>
+<tr><th>ML project</th><th>Data science project</th></tr>
+<tr><td>1. Collect data<br>2. Train model (วนจนดีพอ)<br>3. Deploy model (ดึงข้อมูลกลับมา, ดูแล/อัปเดตโมเดล)</td><td>1. Collect data<br>2. Analyze data (วนหา insight)<br>3. Suggest hypotheses/actions (deploy การเปลี่ยนแปลง, วิเคราะห์ใหม่เป็นระยะ)</td></tr>
+<tr><td>เช่น Alexa, รถไร้คนขับ</td><td>เช่น optimize sales funnel, สายการผลิตแก้ว</td></tr>
+</table>
+<ul>
+<li>ทุกตำแหน่งงานใช้ข้อมูลได้: Sales (DS: optimize funnel / ML: จัดลำดับ lead อัตโนมัติ), Manufacturing (ตรวจชิ้นงานอัตโนมัติ), Recruiting (คัดเรซูเม่), Marketing (A/B testing / แนะนำสินค้า), Agriculture (precision weed killing)</li>
+<li>เลือกโปรเจกต์: จุดตัดระหว่าง <b>สิ่งที่ AI ทำได้</b> (AI experts) กับ <b>สิ่งที่มีค่าต่อธุรกิจ</b> (domain experts) / <mark>คิดถึงการ automate "งานย่อย (task)" ไม่ใช่ทั้ง "อาชีพ (job)"</mark></li>
+<li>ข้อมูลเยอะแทบไม่เคยเสียหาย แต่ข้อมูลน้อยก็เริ่มได้</li>
+<li><b>Due diligence</b>: Technical (ทำได้ตามเป้าไหม ต้องใช้ข้อมูลเท่าไหร่ ใช้เวลาเท่าไหร่) / Business (ลดต้นทุน เพิ่มรายได้ หรือเปิดธุรกิจใหม่)</li>
+<li><b>Build vs Buy</b>: ML ทำเองหรือ outsource ได้ / DS มักทำเอง / อะไรเป็นมาตรฐานอุตสาหกรรมแล้ว อย่าสร้างเอง</li>
+<li>ทำงานกับทีม AI: กำหนด <b>acceptance criteria</b> (เช่น ตรวจ defect แม่น 95%) และให้ dataset สำหรับวัดผล (training set + test set)</li>
+<li><mark>อย่าคาดหวัง accuracy 100%</mark> เพราะ ML มีข้อจำกัด ข้อมูลไม่พอ label ผิด label กำกวม</li>
+<li>เครื่องมือ: TensorFlow, PyTorch, Keras, MXNet, CNTK, Caffe, PaddlePaddle, Scikit-learn, R, Weka / arXiv / GitHub / CPU vs GPU / Cloud vs On-premises</li>
+</ul>
+
+<div class="exam"><b>ออกสอบบ่อย</b> นิยาม Mitchell (E, T, P) และ Samuel · supervised/unsupervised/RL · regression vs classification · ML vs DS · k เล็ก overfit, k ใหญ่ underfit · validation ใช้ปรับ hyperparameter, test ใช้ครั้งสุดท้าย · curse of dimensionality · normalization · 3 ขั้นของ ML project vs DS project · ML ดีเมื่อ concept ง่าย + ข้อมูลเยอะ · กฎ 1 วินาที · AI transformation 5 ขั้น</div>
+</section>
+
+<section class="topic" id="t7">
+<h2><span class="num">7</span> Neural Networks &amp; Deep Learning <small>Lecture 11 + Serokell DNN Guide</small></h2>
+
+<h3>7.1 ประวัติ</h3>
+<ul>
+<li>Bain (1873), William James (1890): ไฟฟ้าในเซลล์ประสาททำให้เกิดความคิดและการเคลื่อนไหว</li>
+<li><b>1943 McCulloch &amp; Pitts</b>: โมเดลคณิตศาสตร์ของ neural network ยุคใหม่</li>
+<li><b>1958 Rosenblatt</b>: perceptron</li>
+<li><b>1969 Minsky &amp; Papert</b>: perceptron ทำได้แค่ข้อมูลที่ <b>linearly separable</b> (เช่น ทำ XOR ไม่ได้)</li>
+<li><b>1986 Rumelhart, Hinton &amp; Williams</b>: multi-layer perceptron + <b>backpropagation</b></li>
+<li>ANN ยุคนี้เป็นเวอร์ชันย่อของเซลล์ประสาท <mark>ไม่ได้ทำงานเหมือนสมองจริง (biologically implausible)</mark></li>
+</ul>
+
+<h3>7.2 ส่วนประกอบของ Neural Network</h3>
+<ul>
+<li><b>Neuron (node)</b>: รับข้อมูล คำนวณ ส่งต่อ แบ่งเป็น 3 กลุ่ม <b>Input → Hidden → Output</b></li>
+<li>neuron ทำงานกับค่าในช่วง [0,1] หรือ [−1,1] → ต้อง <b>normalize</b> ก่อน</li>
+<li><b>Synapse</b>: เส้นเชื่อม neuron แต่ละเส้นมี <b>weight</b> ซึ่งเริ่มแบบสุ่มแล้วค่อย optimize / matrix ของ weights คุมทั้งระบบ</li>
+<li><b>Bias</b>: <mark>เลื่อน activation function ไปซ้ายหรือขวา</mark> เพิ่มทุก layer ไม่ใส่ก็ได้แต่เกือบทุกโมเดลใส่</li>
+<li><b>Activation function</b>: ที่พบบ่อยคือ linear, sigmoid, tanh (ต่างกันที่ช่วงค่า) และ ReLU</li>
+</ul>
+
+<h3>7.3 Perceptron → MLP</h3>
+<ul>
+<li><b>Perceptron</b> = neuron เดียว: ผลรวมถ่วงน้ำหนัก + bias แล้วผ่าน activation <mark>ทำได้แค่ class ที่แบ่งด้วยเส้นตรงได้</mark> (เช่น AND gate)</li>
+<li><b>MLP</b>: output แต่ละ layer = activation( W·x + b ) ซ้อนกันหลายชั้น = ชุดของ affine transformation ที่ห่อด้วย non-linear function <mark>แก้ปัญหา non-linear ได้</mark></li>
+<li><b>ทำไมต้อง non-linear</b>: ถ้าไม่มี การแปลงเชิงเส้นหลายชั้นก็ยังเท่ากับการแปลงเชิงเส้นชั้นเดียว ยังติดอยู่กับ linear separability</li>
+<li><b>Deep net (DNN)</b> = linear layers สลับกับ nonlinearities หลายชั้น (hidden layer เยอะ)</li>
+<li>ตัวอย่างงาน: BPNN จำแนกดอก Iris 3 สายพันธุ์, DNN ประเมินราคาบ้าน, CNN แยกรูปหมา/แมว ตัวเลข ลายเซ็น, Autoencoder บีบอัดรูป</li>
+</ul>
+
+<h3>7.4 การเรียนรู้ (Training)</h3>
+<ul>
+<li><b>Loss function</b>: วัดระยะห่างระหว่างค่าทำนายกับค่าจริง ต้อง <b>หาอนุพันธ์ได้</b> (differentiable)
+<ul><li><mark>MSE → regression</mark> / <mark>Cross Entropy → classification</mark></li></ul></li>
+<li><b>Gradient Descent</b>: ปรับ weight ไปทางที่ loss ลดลง ก้าวละ <b>learning rate</b> จะไปจบที่ <b>local minimum</b> / loss landscape จริงมี local minima และ saddle point มากมาย (gradient = 0 ก็ไม่เรียนรู้)</li>
+<li><b>Backpropagation</b> = ใช้ gradient descent ส่ง error ย้อนกลับเพื่อปรับ weight</li>
+<li><b>Stochastic / Mini-batch GD</b>: คำนวณ error ทีละ batch → เร็วขึ้น ลดจำนวน backward pass และ noise ช่วยหลุดจาก local minima</li>
+<li><b>Optimizers</b>: SGD (พบบ่อยสุด), RMSProp, Adam</li>
+<li><b>Delta</b> (Serokell) = ความต่างระหว่างข้อมูลกับ output ปรับ weight จนใกล้ 0</li>
+</ul>
+<div class="formula">
+<b>Epoch</b> = ผ่าน training set <b>ทั้งชุด</b> 1 รอบ (forward + backward)<br>
+<b>Batch size</b> = จำนวนตัวอย่างใน 1 forward/backward pass (ยิ่งใหญ่ยิ่งใช้หน่วยความจำ)<br>
+<b>Iteration</b> = จำนวน pass โดยแต่ละ pass ใช้ [batch size] ตัวอย่าง<br>
+เช่น ข้อมูล 1,000 ตัว batch 100 → 1 epoch = 10 iterations<br>
+<b>Error</b>: MSE = Σ(iᵢ−aᵢ)²/n (สมดุล ใช้บ่อย) / Arctan error มักได้ค่าใหญ่กว่า
+</div>
+
+<h3>7.5 Training paradigms</h3>
+<p>Supervised (คู่ input-output) · Unsupervised (หา pattern จากข้อมูลไม่มี label) · <b>Semi-supervised</b> (มี label บางส่วน) · Reinforcement (หา <b>policy</b> ที่ดีที่สุดผ่านรางวัล/โทษ) · <b>Evolution</b> (เช่น genetic algorithm)</p>
+
+<h3>7.6 ประเภทของ Neural Network</h3>
+<table>
+<tr><th>ชนิด</th><th>จุดเด่น</th><th>ใช้กับ</th></tr>
+<tr><td><b>Feed-forward / MLP</b></td><td>ง่ายสุด <b>ไม่มี memory</b> ข้อมูลไหลทางเดียว</td><td>ข้อมูลไม่เป็นลำดับ ความสัมพันธ์ input-output คงที่</td></tr>
+<tr><td><b>RNN</b> (LSTM, GRU)</td><td>มี <b>loop</b> จำผลรอบก่อน</td><td><mark>time-series, NLP, speech</mark></td></tr>
+<tr><td><b>CNN</b></td><td>เรียน <b>kernel/filter</b> ที่ convolve ไปบนข้อมูล neuron ต่อกับช่องเล็ก ๆ และ <b>แชร์ weight</b> → weight น้อยลง เร็วขึ้น overfit น้อยลง</td><td><mark>รูปภาพ</mark>, signal, object detection (LeNet เป็นรุ่นแรก ๆ)</td></tr>
+<tr><td><b>GNN</b></td><td>เรียนความสัมพันธ์ระหว่าง node/edge</td><td>เคมี ยา โมเลกุล ข้อมูลลำดับชั้น</td></tr>
+<tr><td><b>Geometric DL</b></td><td>ข้อมูลที่ไม่ใช่ Euclidean เช่น graph, mesh, manifold</td><td>วัตถุ 3D โปรตีน ภาพทางการแพทย์</td></tr>
+<tr><td><b>Transformer</b></td><td>ไม่ใช้ recurrence/convolution ใช้ <b>attention</b> ประมวลผลทุก input พร้อมกัน (ขนานได้มาก) เก่งเรื่อง long-range dependencies</td><td>แปลภาษา สร้างข้อความ / Encoder-only (BERT), Decoder-only (GPT), Encoder-decoder (T5)</td></tr>
+<tr><td><b>Diffusion</b></td><td>เติม noise ทีละนิด แล้วเรียนย้อนกลับเพื่อ <b>denoise</b></td><td>สร้างรูป (Stable Diffusion, DALL-E, Imagen)</td></tr>
+<tr><td><b>GAN</b></td><td>2 network แข่งกัน: <b>Generator</b> สร้าง vs <b>Discriminator</b> แยกของจริง/ปลอม</td><td>ภาพสมจริง deepfake</td></tr>
+<tr><td><b>Autoencoder</b></td><td>บีบข้อมูลแล้วสร้างคืน</td><td>บีบอัดรูป</td></tr>
+</table>
+<p>สถาปัตยกรรมหลักของ deep learning (Serokell): CNN, RNN, GAN, Recursive NN / <mark>ANN กับ deep learning ไม่ใช่คำเดียวกัน</mark> ไม่ใช่ทุก NN ที่ "deep" (หลาย hidden layer) และไม่ใช่ทุก DL ที่เป็น NN (เช่น deep belief network)</p>
+
+<h3>7.7 ทำอะไรได้และทำอะไรไม่ได้</h3>
+<ul>
+<li><b>Universal Approximation Theorem</b>: <mark>MLP 1 hidden layer ประมาณฟังก์ชันใดก็ได้</mark> แต่ใช้หลายชั้น (deeper) ได้ผลดีกว่า และทำจริงยาก</li>
+<li>NN เก่งเมื่อ: ต้องอนุมานเชิงสถิติ/สหสัมพันธ์, มีข้อมูล label ดี ๆ เยอะ, train แบบขนานได้, งานเฉพาะทาง input-output คงที่</li>
+<li><b>ข้อจำกัด</b>: <mark>ยังหาความสัมพันธ์เชิงเหตุผล (causal) ไม่ได้</mark>, กินข้อมูลมาก (garbage in, garbage out), train แพง, เฉพาะทาง เพิ่ม neuron ก็ต้อง fine-tune ใหม่, เจอข้อมูลนอกโดเมนแล้วพฤติกรรมไม่แน่นอน</li>
+</ul>
+<h4>DL vs ML (Serokell)</h4>
+<table>
+<tr><th>Deep learning</th><th>Machine learning</th></tr>
+<tr><td>ข้อมูลเยอะมาก</td><td>ข้อมูลน้อยได้ถ้าคุณภาพดี</td></tr>
+<tr><td>ใช้การคำนวณหนัก</td><td>ไม่เสมอไป</td></tr>
+<tr><td>สรุปผลจาก raw data ได้</td><td>ต้อง pre-process ข้อมูลอย่างดี</td></tr>
+<tr><td>train นาน</td><td>train เร็วกว่า</td></tr>
+<tr><td>ไม่รู้ว่า neuron แทน feature อะไร</td><td>เหตุผลของการตัดสินใจชัด</td></tr>
+</table>
+<p>DL ข้อดี: หา pattern ในข้อมูลดิบมหาศาล พึ่งผู้เชี่ยวชาญน้อยลง / ข้อเสีย: เก็บข้อมูลแพง (ImageNet 14 ล้านรูป 20,000+ หมวด), <b>อธิบายเหตุผลไม่ได้</b>, ต้องใช้ GPU และหน่วยความจำมาก</p>
+<p>งานของ NN: <b>Classification</b> (อนุมัติสินเชื่อ), <b>Prediction</b> (ราคาหุ้น), <b>Recognition</b> (จดจำใบหน้า ใช้มากที่สุด)</p>
+
+<h3>7.8 Overfitting และการอ่าน Training Curves</h3>
+<ul>
+<li><b>Underfitting</b>: fit training ไม่ดีพอ / training loss สูง</li>
+<li><b>Overfitting</b>: fit training แนบเกิน (รวม noise) / training loss ต่ำ test loss ไม่ดี / โมเดลซับซ้อน (layer, neuron เยอะ) เสี่ยงมากขึ้น / polynomial ดีกรี D fit D−1 จุดได้ error เป็นศูนย์</li>
+</ul>
+<div class="formula">
+validation loss &gt; training loss เล็กน้อย → มักจะ <b>ดี</b><br>
+validation loss ≫ training loss → <b>overfitting</b><br>
+validation loss ≈ training loss (และยังสูง) → <b>underfitting</b><br>
+validation loss &lt; training loss → ผิดปกติ หรือเป็นเรื่องที่คาดไว้ได้ (เช่นใช้ dropout)
+</div>
+<p><b>Parallelization</b>: NN ส่วนใหญ่คือการคูณ matrix-vector + activation รายตัว จึงเร่งได้ด้วย multi-core CPU, GPU, TPU, FPGA</p>
+<p><b>Frontiers</b>: โมเดลหลายร้อยชั้นพันล้าน weight, foundation model, self-supervised, generative AI, AutoML, Explainable AI, Neurosymbolic, Physics-informed NN, Quantum ML</p>
+
+<div class="exam"><b>ออกสอบบ่อย</b> perceptron ทำได้แค่ linearly separable (Minsky &amp; Papert 1969) · ต้องมี non-linear activation · bias เลื่อน activation · MSE = regression, cross entropy = classification · epoch / batch / iteration · CNN = รูป, RNN = ลำดับ/เวลา, Transformer = attention, GAN = generator vs discriminator, diffusion = denoise · universal approximation · NN ไม่รู้ causal · อ่าน training curve</div>
+</section>
+
+<section class="topic" id="t8">
+<h2><span class="num">8</span> AI Trends &amp; AI Ethics <small>Lecture 12</small></h2>
+
+<h3>8.1 AI Trends (Stanford AI Index 2025)</h3>
+<ul>
+<li>ประสิทธิภาพ AI ดีขึ้นเมื่อเทียบกับมนุษย์ในหลายด้าน</li>
+<li>สหรัฐฯ ยังนำจีนอยู่เล็กน้อย และช่องว่างระหว่างโมเดลชั้นนำแคบลง</li>
+<li><mark>ประสิทธิภาพเพิ่มขึ้นมาก ขณะที่ต้นทุนลดลงอย่างมาก</mark></li>
+<li>เส้นทางเทคโนโลยี: ML → DNN → CNN → Generative AI → LLM → <b>Agentic AI</b></li>
+<li>Top 10 AI Trends 2026: Agentic AI, Human-AI orchestration skills, AI-driven workplace transformation, Physical AI, Toward general-purpose intelligence, Multimodal AI, Sovereign AI, Synthetic content และสื่อที่ AI สร้าง, Invisible AI, AI in healthcare</li>
+</ul>
+
+<h3>8.2 Ethical Principles หลัก 5 ข้อ</h3>
+<p><b>Fairness · Transparency · Accountability · Privacy · Safety</b></p>
+
+<h4>AI Ethics vs AI Governance</h4>
+<table>
+<tr><th></th><th>AI Ethics</th><th>AI Governance</th></tr>
+<tr><td>คำถาม</td><td>เรา <b>ควรทำอะไร</b></td><td>จะทำให้ <b>เกิดขึ้นจริง</b> ได้อย่างไร</td></tr>
+<tr><td>เน้น</td><td>หลักการและคุณค่า</td><td>นโยบาย การควบคุม ความรับผิดชอบ</td></tr>
+<tr><td>ตัวอย่าง</td><td>AI ควรยุติธรรมและโปร่งใส</td><td>กำหนดการทดสอบ การอนุมัติ การติดตาม หลักฐาน</td></tr>
+<tr><td>ผลลัพธ์</td><td>ทิศทาง</td><td>ทำซ้ำได้</td></tr>
+</table>
+<p><mark>Ethics กำหนดหลักการ ส่วน Governance นำหลักการไปปฏิบัติ</mark></p>
+
+<h4>AI Harm (AI Incident Database)</h4>
+<p>ประเภทอันตรายที่รายงาน: เชื้อชาติ เพศ ศาสนา สัญชาติ ความพิการ อายุ ฐานะการเงิน เพศวิถี / อุตสาหกรรมที่รายงานมากที่สุดคือ information and communication</p>
+
+<h3>8.3 แนวทางจริยธรรมจากหน่วยงานต่าง ๆ</h3>
+<p><b>UN (193 ประเทศ, 2024)</b> สำหรับผู้ใช้ AI: Justice &amp; Fairness, Transparency in AI explanations, Non-maleficence, Responsibility, Privacy, Beneficence, Freedom &amp; Autonomy, Trust, Environmental sustainability, Dignity, Solidarity</p>
+<p><b>ACM Code of Ethics</b> 4 หมวด: 1) Fundamental ethical principles (ช่วยสังคม หลีกเลี่ยงอันตราย ซื่อสัตย์ ไม่เลือกปฏิบัติ เคารพความเป็นส่วนตัว) 2) Professional responsibilities 3) Professional leadership principles 4) Compliance with the code / แกนกลาง: <mark>public good is the primary consideration</mark></p>
+<div class="formula">
+<b>Digital Thailand: หลักจริยธรรม AI 6 ข้อ</b><br>
+1. ความสามารถในการแข่งขันและการพัฒนาอย่างยั่งยืน (Competitiveness &amp; Sustainable Development)<br>
+2. ความสอดคล้องกับกฎหมาย จริยธรรม และมาตรฐานสากล (Laws, Ethics &amp; International Standards)<br>
+3. ความโปร่งใสและภาระความรับผิดชอบ (Transparency &amp; Accountability)<br>
+4. ความมั่นคงปลอดภัยและความเป็นส่วนตัว (Security &amp; Privacy)<br>
+5. ความเท่าเทียม หลากหลาย ครอบคลุม และเป็นธรรม (Fairness)<br>
+6. ความน่าเชื่อถือ (Reliability)
+</div>
+<p><b>Core Principles of AI Conduct</b>: Human oversight, Transparency, Accountability, Privacy, Non-discrimination</p>
+<p><b>EU HLEG (7 ข้อ)</b>: Human agency &amp; oversight · Technical robustness &amp; safety · Privacy &amp; data governance · Transparency · Diversity, non-discrimination &amp; fairness · Societal &amp; environmental wellbeing · Accountability</p>
+<p><b>OECD</b>: เป็นประโยชน์ต่อคนและโลก, เคารพกฎหมาย สิทธิมนุษยชน ประชาธิปไตย, มี safeguard (มนุษย์เข้าแทรกได้), โปร่งใส, robust ปลอดภัย, องค์กรต้องรับผิดชอบ</p>
+<p><b>IEEE EAD</b>: ไม่ละเมิดสิทธิมนุษยชน, คำนึงถึงความเป็นอยู่ที่ดี, ผู้ออกแบบ/ผู้ผลิต/ผู้ใช้ต้องรับผิดชอบ, โปร่งใส, ลดความเสี่ยงการนำไปใช้ผิด</p>
+<p>มีแนวทางรวมกว่า 84 ฉบับ แต่ <mark>การรับรอง (endorsement) ยังไม่ใช่การปฏิบัติตาม (compliance)</mark> ต้องมี regulation, observatory, standards</p>
+
+<h3>8.4 AI Bias</h3>
+<p><b>8 ประเภทของ bias</b>: Sampling, Algorithmic, Confirmation, Measurement, Generative, Reporting, Automation, Group</p>
+<p><b>7 ขั้นลด bias</b>: 1) Bias detection 2) Debiasing algorithms 3) Diverse training data 4) Regular audits 5) Transparency &amp; explainability 6) Ethical AI practices 7) Reinforcement learning with human feedback (<b>RLHF</b>)</p>
+<ul>
+<li>Bias มีอยู่ในข้อมูลของมนุษย์อยู่แล้ว (เราใช้ bias ทำความเข้าใจโลก) แต่มันนำไปสู่ stereotype และอคติ / <mark>bias มีมากกว่าแค่ข้อมูลที่เอียง</mark></li>
+</ul>
+
+<h3>8.5 Responsible AI (Prof. Virginia Dignum)</h3>
+<ul>
+<li>AI ไม่ใช่แค่อัลกอริทึม ไม่ใช่แค่ ML แต่เป็น <b>socio-technical system</b></li>
+<li><b>"AI is not intelligence"</b>: AI ทำได้ดีคือ หา pattern ในข้อมูล (ภาพ ข้อความ วิดีโอ) ขยายไปข้อมูลใหม่ และกระทำตาม pattern / ทำยังไม่ได้: common sense, เข้าใจบริบทและความหมาย, เรียนจากตัวอย่างน้อย, เรียน concept ทั่วไป, รวม learning กับ reasoning</li>
+<li><b>Responsible AI</b> = Ethical, Lawful, Reliable, Beneficial และยอมรับว่า AI เป็นสิ่งที่คนสร้าง <mark>เรากำหนดเป้าหมาย เราต้องรับผิดชอบ</mark></li>
+<li>คำถาม: AI ทำได้ แต่ควรทำไหม ใครตัดสิน ใช้คุณค่าของใคร จัดลำดับคุณค่าอย่างไร</li>
+<li><b>Taking responsibility</b> 3 ระดับ: <b>in Design</b> (กระบวนการพัฒนาคำนึงถึงผลกระทบ), <b>by Design</b> (ใส่ความสามารถใช้เหตุผลเชิงจริยธรรมในระบบ), <b>for Design(ers)</b> (ความซื่อตรงของผู้เกี่ยวข้อง กฎระเบียบ การรับรอง)</li>
+</ul>
+<div class="formula">
+<b>AI needs ART</b><br>
+<b>A</b>ccountability: อธิบายและให้เหตุผลได้, design for values / <i>ไม่มี AI ที่ไม่มีคำอธิบาย</i> คำอธิบายเป็นของผู้ใช้ บริบทสำคัญ<br>
+<b>R</b>esponsibility: autonomy, chain of responsible actors (นักวิจัย นักพัฒนา ผู้ผลิต ผู้ใช้ เจ้าของ รัฐ), ระบบที่เหมือนมนุษย์<br>
+<b>T</b>ransparency: ข้อมูลและกระบวนการ, อัลกอริทึม, ทางเลือกและการตัดสินใจ
+</div>
+<ul>
+<li>โจทย์ความรับผิดชอบ: เลือกโมเดลแม่น 95% ที่อธิบายไม่ได้ หรือแม่น 80% ที่อธิบายได้ / fairness หรือ sustainability</li>
+<li>ระบบเหมือนมนุษย์ (หุ่นยนต์ แชตบอต เสียง): ความคาดหวังผิด ๆ, ผู้ใช้เปราะบาง, สับสนตัวตน</li>
+<li><b>Design for values</b>: values (เช่น fairness) → norms/interpretation (equal resources หรือ equal opportunity) → functionalities</li>
+<li><b>Glass box approach</b>: Doing the right thing (กำหนด ตกลง อธิบาย รายงานคุณค่า) + Doing it right (ประเมิน input/output เทียบกับหลักการ)</li>
+<li>Trustworthy AI: regulation &amp; certification, code of conduct, human-centered / <mark>AI ให้คำตอบได้ แต่เราเป็นคนตั้งคำถาม</mark></li>
+</ul>
+
+<div class="exam"><b>ออกสอบบ่อย</b> 5 หลัก (fairness, transparency, accountability, privacy, safety) · ethics vs governance · หลัก AI ไทย 6 ข้อ · EU HLEG 7 ข้อ · ประเภท bias และวิธีลด · ART · in/by/for design · endorsement ≠ compliance · AI is socio-technical</div>
+</section>
+</article>
+  </div>
+</section>
+
+<section class="view" id="view-highlights" data-view="highlights" hidden>
+  <div class="page-head"><h2>ไฮไลต์ก่อนสอบ</h2></div>
+  <div class="hl-intro"><p>รวมสิ่งที่ควรจำให้ได้ก่อนเข้าห้องสอบ อ่านรอบสุดท้ายตรงนี้ได้เลย</p></div>
+
+<h3 class="hl-h">สูตรที่ต้องคำนวณเป็น</h3>
+<div class="cm-visual" aria-label="Confusion matrix">
+  <div class="cm-corner"></div><div class="cm-head">ทาย Positive</div><div class="cm-head">ทาย Negative</div>
+  <div class="cm-side">จริง Positive</div><div class="cm-cell good"><b>TP</b><span>ถูก</span></div><div class="cm-cell bad"><b>FN</b><span>Type II</span></div>
+  <div class="cm-side">จริง Negative</div><div class="cm-cell bad"><b>FP</b><span>Type I</span></div><div class="cm-cell good"><b>TN</b><span>ถูก</span></div>
+</div>
+<div class="formula-grid">
+<div class="fcard"><span class="fname">Accuracy</span><code>(TP + TN) / ทั้งหมด</code></div>
+<div class="fcard"><span class="fname">Precision</span><code>TP / (TP + FP)</code></div>
+<div class="fcard"><span class="fname">Recall · Sensitivity · TPR</span><code>TP / (TP + FN)</code></div>
+<div class="fcard"><span class="fname">Specificity · TNR</span><code>TN / (TN + FP)</code></div>
+<div class="fcard"><span class="fname">FPR · Fall-out</span><code>FP / (FP + TN) = 1 − TNR</code></div>
+<div class="fcard"><span class="fname">FNR · Miss rate</span><code>FN / (FN + TP) = 1 − TPR</code></div>
+<div class="fcard"><span class="fname">F1</span><code>2PR / (P + R)</code></div>
+<div class="fcard"><span class="fname">Fβ</span><code>(1+β²)PR / (β²P + R)</code></div>
+<div class="fcard"><span class="fname">Gini</span><code>1 − Σ pᵢ²</code></div>
+<div class="fcard"><span class="fname">Naive Bayes</span><code>P(c|x) ∝ P(x₁|c)…P(xₙ|c)·P(c)</code></div>
+<div class="fcard"><span class="fname">Sigmoid</span><code>1 / (1 + e⁻ᶻ)</code></div>
+<div class="fcard"><span class="fname">A*</span><code>f(n) = g(n) + h(n)</code></div>
+<div class="fcard"><span class="fname">Euclidean</span><code>√Σ(xᵢ − yᵢ)²</code></div>
+<div class="fcard"><span class="fname">Manhattan</span><code>Σ|xᵢ − yᵢ|</code></div>
+<div class="fcard"><span class="fname">Normalize</span><code>(x − μ) / σ</code></div>
+<div class="fcard"><span class="fname">OvO / OvR</span><code>N(N−1)/2 · N</code></div>
+<div class="fcard"><span class="fname">Iterations / epoch</span><code>จำนวนข้อมูล / batch size</code></div>
+<div class="fcard"><span class="fname">Token</span><code>1 token ≈ 0.75 คำ</code></div>
+</div>
+
+<h3 class="hl-h">จับคู่ให้ถูก</h3>
+<div class="pairs">
+<div><span>DFS</span><span>Stack, LIFO</span></div>
+<div><span>BFS</span><span>Queue, FIFO, optimal</span></div>
+<div><span>FP</span><span>Type I error</span></div>
+<div><span>FN</span><span>Type II error</span></div>
+<div><span>Overfit</span><span>High variance</span></div>
+<div><span>Underfit</span><span>High bias</span></div>
+<div><span>MSE</span><span>Regression</span></div>
+<div><span>Cross entropy</span><span>Classification</span></div>
+<div><span>CNN</span><span>รูปภาพ, kernel</span></div>
+<div><span>RNN / LSTM</span><span>ลำดับ, time-series, NLP</span></div>
+<div><span>Transformer</span><span>Attention (2017)</span></div>
+<div><span>GAN</span><span>Generator vs Discriminator</span></div>
+<div><span>Diffusion</span><span>Denoise ทีละขั้น</span></div>
+<div><span>Expert system</span><span>Knowledge base + Inference engine</span></div>
+<div><span>Descriptive</span><span>What happened</span></div>
+<div><span>Diagnostic</span><span>Why</span></div>
+<div><span>Prescriptive</span><span>How to act</span></div>
+<div><span>Data warehouse</span><span>Structured</span></div>
+<div><span>Data lake</span><span>Unstructured</span></div>
+<div><span>GPU</span><span>ประมวลผลขนาน</span></div>
+<div><span>TPU</span><span>Matrix calculation</span></div>
+<div><span>Donut</span><span>Arc length</span></div>
+<div><span>Violin</span><span>Multimodal</span></div>
+<div><span>Sankey</span><span>Flow</span></div>
+<div><span>Treemap</span><span>Hierarchy</span></div>
+<div><span>Choropleth</span><span>Quantity in area</span></div>
+</div>
+
+<h3 class="hl-h">ตัวเลขและปีที่ควรจำ</h3>
+<div class="facts">
+<div><b>1943</b> McCulloch &amp; Pitts</div>
+<div><b>1950</b> Turing Test</div>
+<div><b>1956</b> Dartmouth, คำว่า AI</div>
+<div><b>1957–58</b> Perceptron (Rosenblatt)</div>
+<div><b>1959</b> Arthur Samuel</div>
+<div><b>1969</b> Minsky &amp; Papert</div>
+<div><b>1980</b> Chinese Room (Searle)</div>
+<div><b>1986/1988</b> Backpropagation</div>
+<div><b>1988–93</b> AI Winter</div>
+<div><b>1997</b> Deep Blue</div>
+<div><b>2011</b> Watson, Jeopardy</div>
+<div><b>2016</b> AlphaGo</div>
+<div><b>2017</b> Attention Is All You Need</div>
+<div><b>2018</b> Turing Award (Godfathers)</div>
+<div><b>พ.ย. 2022</b> ChatGPT</div>
+<div><b>1801</b> Pie chart (Playfair)</div>
+<div><b>AUC 0.5</b> เดาสุ่ม, <b>1</b> สมบูรณ์</div>
+<div><b>Gini 0–0.5</b> (2 class), 0 = pure</div>
+</div>
+
+<h3 class="hl-h">หลักการ Ethics ที่มักถาม</h3>
+<div class="lists">
+<div><h4>Digital Thailand 6 ข้อ</h4><ol><li>Competitiveness &amp; Sustainable Development</li><li>Laws, Ethics &amp; International Standards</li><li>Transparency &amp; Accountability</li><li>Security &amp; Privacy</li><li>Fairness</li><li>Reliability</li></ol></div>
+<div><h4>EU HLEG 7 ข้อ</h4><ol><li>Human agency &amp; oversight</li><li>Technical robustness &amp; safety</li><li>Privacy &amp; data governance</li><li>Transparency</li><li>Diversity, non-discrimination &amp; fairness</li><li>Societal &amp; environmental wellbeing</li><li>Accountability</li></ol></div>
+<div><h4>Bias 8 ประเภท</h4><ol><li>Sampling</li><li>Algorithmic</li><li>Confirmation</li><li>Measurement</li><li>Generative</li><li>Reporting</li><li>Automation</li><li>Group</li></ol></div>
+<div><h4>ลด bias 7 ขั้น</h4><ol><li>Bias detection</li><li>Debiasing algorithms</li><li>Diverse training data</li><li>Regular audits</li><li>Transparency &amp; explainability</li><li>Ethical AI practices</li><li>RLHF</li></ol></div>
+</div>
+
+</section>
+
+<section class="view" id="view-quiz" data-view="quiz" hidden>
+  <div class="page-head quiz-head">
+    <div><h2>Mock test</h2><p class="muted">กดเลือกคำตอบแล้วดูเฉลยทันที คะแนนสรุปอยู่ด้านล่าง</p></div>
+    <div class="quiz-tools">
+      <label class="select"><span class="sr">เลือกบท</span>
+        <select id="topicFilter">
+          <option value="0">ทุกบท</option>
+          <option value="1">1 Classification</option>
+          <option value="2">2 Data Viz</option>
+          <option value="3">3 Intro AI</option>
+          <option value="4">4 Search</option>
+          <option value="5">5 AI (WTTC)</option>
+          <option value="6">6 ML</option>
+          <option value="7">7 Neural Net</option>
+          <option value="8">8 Ethics</option>
+        </select></label>
+      <button class="btn btn-secondary" id="shuffleBtn" type="button">สลับข้อ</button>
+      <button class="btn btn-secondary" id="resetBtn" type="button">เริ่มใหม่</button>
+    </div>
+  </div>
+  <div class="score-bar" id="scoreBar" aria-live="polite"></div>
+  <ol class="quiz" id="quizList"></ol>
+</section>
+</main>
+
+<footer class="foot">
+  <p>สรุปจากสไลด์ INT182 Lecture 7–12 และเอกสาร Data Visualization (SIT, KMUTT) ใช้เพื่อทบทวนเท่านั้น</p>
+</footer>
+
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
